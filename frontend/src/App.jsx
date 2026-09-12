@@ -14,6 +14,8 @@ import ForgotPassword from "./User/ForgotPassword";
 import ResetPassword from "./User/ResetPassword";
 import OrderConfirm from "./Cart/OrderConfirm";
 import Payment from "./Cart/Payment";
+import PaymentSuccess from "./Cart/PaymentSuccess";
+
 
 function App() {
   const { isAuthenticated, user } = useSelector((state) => state.user);
@@ -59,6 +61,10 @@ function App() {
         <Route
           path="/process/payment"
           element={<ProtectedRoute element={<Payment />} />}
+        />
+        <Route
+          path="/paymentSuccess"
+          element={<ProtectedRoute element={<PaymentSuccess />} />}
         />
       </Routes>
       {isAuthenticated && <UserDashboard user={user} />}
