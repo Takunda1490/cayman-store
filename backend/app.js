@@ -2,9 +2,13 @@ import express from 'express';
 import product from './routes/productRoutes.js';
 import user from './routes/userRoutes.js'
 import order from "./routes/orderRoutes.js";
-import errorHandleMIddleware from './middleware/error.js'; 
+import payment from "./routes/paymentRoutes.js";
+import errorHandleMiddleware from './middleware/error.js'; 
 import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
+import dotenv from 'dotenv'
+import Razorpay from 'razorpay'
+
 const app = express();
 
 // Middleware
@@ -16,6 +20,8 @@ app.use(fileUpload())
 app.use("/api/v1", product);
 app.use("/api/v1", user);
 app.use("/api/v1", order);
+app.use("/api/v1", payment);
 
-app.use(errorHandleMIddleware)
+app.use(errorHandleMiddleware)
+dotenv.config({path:'backend/config/config.env'})
 export default app;
