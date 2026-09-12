@@ -1,20 +1,20 @@
-import { createSlice,createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 //Add items to cart
 export const addItemsToCart = createAsyncThunk(
   "user/addItemsToCart",
-  async (id,quantity, { rejectWithValue }) => {
+  async (id, quantity, { rejectWithValue }) => {
     try {
-        const {data} = await axios.get(`/api/v1/product/${id}`)
-        return {
-          product: data.product._id,
-          name: data.product.name,
-          price: data.product.price,
-          image: data.product.image[0].url,
-          stock: data.product.stock,
-          quantity
-        };
+      const { data } = await axios.get(`/api/v1/product/${id}`);
+      return {
+        product: data.product._id,
+        name: data.product.name,
+        price: data.product.price,
+        image: data.product.image[0].url,
+        stock: data.product.stock,
+        quantity,
+      };
     } catch (error) {
       return rejectWithValue(error.response?.data || "An Error Occured");
     }
@@ -51,6 +51,10 @@ const cartSlice = createSlice({
       state.shippingInfo = action.payload;
       localStorage.setItem("shippingInfo", JSON.stringify(state.shippingInfo));
     },
+    clearCart: (state) => {
+      ((state.cartItems = []), localStorage.removeItem("cartItems"));
+      localStorage.removeItem("shippingInfo");
+    },
   },
   extraReducers: (builder) => {
     //Add items to cart
@@ -82,6 +86,11 @@ const cartSlice = createSlice({
   },
 });
 
-export const { removeErrors, removeMessage, removeItemFromCart, saveShippingInfo } =
-  cartSlice.actions;
-export default cartSlice.reducer
+export const {
+  removeErrors,
+  removeMessage,
+  removeItemFromCart,
+  saveShippingInfo,
+  clearCart,
+} = cartSlice.actions;
+export default cartSlice.reducer;
