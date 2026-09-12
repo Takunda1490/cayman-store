@@ -5,6 +5,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { useSelector } from 'react-redux'
 import CheckoutPath from './CheckoutPath'
+import { useNavigate } from 'react-router-dom'
 
 function OrderConfirm() {
     const {shippingInfo,cartItems} = useSelector(state=>state.cart)
@@ -14,8 +15,20 @@ function OrderConfirm() {
       0,
     );
     const tax = subtotal * 0.18;
-    const shipping = shipping > 500 ? 0 : 50;
-    const total = subtotal + tax + shipping;
+    const shippingCharges = subtotal > 500 ? 0 : 50;
+    const total = subtotal + tax + shippingCharges;
+    const navigate = useNavigate()
+
+    const proceedToPayment =()=>{
+        const data={
+            subtotal,
+            tax,
+            shippingCharges,
+            total
+        }
+        sessionStorage.setItem('orderItem',JSON.stringify(data))
+        navigate('/process/payment')
+    }
 
   return (
     <>
@@ -71,7 +84,7 @@ function OrderConfirm() {
                   <td>{item.name}</td>
                   <td>${item.price}</td>
                   <td>{item.quantity}</td>
-                  <td>{item.quantity*item.price}</td>
+                  <td>{item.quantity * item.price}</td>
                 </tr>
               ))}
             </tbody>
@@ -80,24 +93,26 @@ function OrderConfirm() {
           <table className="confirm-table">
             <caption>Order Summary</caption>
             <thead>
-                <tr>
-                    <th>Subtotal</th>
-                    <th>Shipping Charges</th>
-                    <th>Tax</th>
-                    <th>Total</th>
-                </tr>
+              <tr>
+                <th>Subtotal</th>
+                <th>Shipping Charges</th>
+                <th>Tax</th>
+                <th>Total</th>
+              </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>${subtotal}</td>
-                    <td>${shipping}</td>
-                    <td>${tax}</td>
-                    <td>${total}</td>
-                </tr>
+              <tr>
+                <td>${subtotal}</td>
+                <td>${shippingCharges}</td>
+                <td>${tax}</td>
+                <td>${total}</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <button className="proceed-button">Proceed To Payment</button>
+        <button className="proceed-button" onClick={proceedToPayment}>
+          Proceed To Payment
+        </button>
       </div>
       <Footer />
     </>
