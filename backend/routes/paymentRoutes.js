@@ -5,7 +5,7 @@ import { processPayment, sendAPIKey } from "../controller/paymentController";
 const router = express.Router();
 
 router.route('/payment/process').post(verifyUserAuth,processPayment)
-router.route("/getKey").post(verifyUserAuth, sendAPIKey);
+router.route("/getKey").get(verifyUserAuth, sendAPIKey);
 
 
 export default router
