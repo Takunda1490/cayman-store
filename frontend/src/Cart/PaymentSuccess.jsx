@@ -1,22 +1,78 @@
 import React from 'react'
 import '../CartStyles/PaymentSuccess.css'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import PageTitle from '../components/PageTitle'
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
+import { useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
+import { useEffect } from 'react'
+import { toast } from 'react-toastify'
 
 function paymentSuccess() {
   const [searchParams]=useSearchParams()
   const reference = searchParams.get('reference')
+  const {cartItems,shippingInfo} = useSelector(state=>state.cart)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  useEffect(()=>{
+    const createOrderData=async()=>{
+      try {
+        const orderItem = JSON.parse(sessionStorage.getItem('orderItem'))
+        const orderData = {
+          shippingInfo: {
+            address: shippingInfo.address,
+            city: shippingInfo.city,
+            state: shippingInfo.state,
+            country: shippingInfo.country,
+            pinCode: shippingInfo.pinCode,
+            phoneNumber: shippingInfo.phoneNumber,
+          },
+          orderItems: cartItems.map((item) => ({
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+            image: item.image,
+            product: item.product,
+          })),
+          paymentInfo: {
+            id: reference,
+            status: "succeded",
+          },
+          itemPrice: orderItem.subtotal,
+          taxPrice: orderItem.tax,
+          shippingPrice: orderItem.shippingCharges,
+          totalPrice: orderItem.total,
+        };
+      } catch (error) {
+        toast.error(error.message || 'Order Creation Failed', {position:'top-center',autoClose:3000})
+      }
+    }
+    createOrderData()
+  },[reference])
 
   return (
-<div className="payment-success-container">
-  <div className="success-icon">
-    <div className="checkmark">
-      <h1>Order Confirmed</h1>
-      <p>Your Payment was successful. Reference ID <strong></strong></p>
-      <Link className='explore-btn' to='/' >Explore More Products</Link>
-    </div>
-  </div>
-</div>
-  )
+    <>
+    <PageTitle title='Payment Status'/>
+    <Navbar/>
+      <div className="payment-success-container">
+        <div className="success-contect">
+          <div className="success-icon">
+            <div className="checkmark"></div>
+          </div>
+          <h1>Order Confirmed</h1>
+          <p>
+            Your Payment was successful. Reference ID <strong></strong>
+          </p>
+          <Link className="explore-btn" to="/orders/user">
+            View Orders
+          </Link>
+        </div>
+      </div>
+      <Footer/>
+    </>
+  );
 }
 
 export default paymentSuccess
