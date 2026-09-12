@@ -20,6 +20,20 @@ export const createOrder = createsAsyncThunk(
   },
 );
 
+// getting user orders
+
+export const getAllMyOrders = createsAsyncThunk(
+  "order/getAllMyOrders",
+  async (_, { rejectWithValue }) => {
+    try {
+      const {data}= await axios.get('/api/v1/orders/user')
+      return data
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Failed To Fetch Orders");
+    }
+  },
+);
+
 const orderSlice = createSlice({
   name: "order",
   initialState: {
@@ -38,6 +52,7 @@ const orderSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
+    // user order creation cases
     builder
       .addCase(createOrder.pending, (state) => {
         ((state.loading = true), (state.error = null));
@@ -51,6 +66,21 @@ const orderSlice = createSlice({
         ((state.loading = false),
           (state.error = action.payload?.message || "Order creation failed"));
       });
+
+      // get all user orders cases
+      builder
+        .addCase(getAllMyOrders.pending, (state) => {
+          ((state.loading = true), (state.error = null));
+        })
+        .addCase(getAllMyOrders.fulfilled, (state, action) => {
+          state.loading = false;
+          state.orders = action.payload.orders;
+          state.success = action.payload.success;
+        })
+        .addCase(getAllMyOrders.rejected, (state, action) => {
+          ((state.loading = false),
+            (state.error = action.payload?.message || "Failed To Fetch Orders"));
+        });
   },
 });
 
