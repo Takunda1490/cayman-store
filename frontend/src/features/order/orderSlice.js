@@ -34,6 +34,20 @@ export const getAllMyOrders = createsAsyncThunk(
   },
 );
 
+// getting user order details
+
+export const getOrderDetails = createsAsyncThunk(
+  "order/getOrderDetails",
+  async (orderID, { rejectWithValue }) => {
+    try {
+      const { data } = await axios.get(`/api/v1/orders/${orderID}`);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Failed To Fetch order Details");
+    }
+  },
+);
+
 const orderSlice = createSlice({
   name: "order",
   initialState: {
@@ -67,21 +81,36 @@ const orderSlice = createSlice({
           (state.error = action.payload?.message || "Order creation failed"));
       });
 
-      // get all user orders cases
-      builder
-        .addCase(getAllMyOrders.pending, (state) => {
-          ((state.loading = true), (state.error = null));
-        })
-        .addCase(getAllMyOrders.fulfilled, (state, action) => {
-          state.loading = false;
-          state.orders = action.payload.orders;
-          state.success = action.payload.success;
-        })
-        .addCase(getAllMyOrders.rejected, (state, action) => {
-          ((state.loading = false),
-            (state.error = action.payload?.message || "Failed To Fetch Orders"));
-        });
-  },
+    // get all user orders cases
+    builder
+      .addCase(getAllMyOrders.pending, (state) => {
+        ((state.loading = true), (state.error = null));
+      })
+      .addCase(getAllMyOrders.fulfilled, (state, action) => {
+        state.loading = false;
+        state.orders = action.payload.orders;
+        state.success = action.payload.success;
+      })
+      .addCase(getAllMyOrders.rejected, (state, action) => {
+        ((state.loading = false),
+          (state.error = action.payload?.message || "Failed To Fetch Orders"));
+      });
+
+    // get all user order details cases
+    builder
+      .addCase(getOrderDetails.pending, (state) => {
+        ((state.loading = true), (state.error = null));
+      })
+      .addCase(getOrderDetails.fulfilled, (state, action) => {
+        state.loading = false;
+        state.order = action.payload.order;
+        state.success = action.payload.success;
+      })
+      .addCase(getOrderDetails.rejected, (state, action) => {
+        ((state.loading = false),
+          (state.error = action.payload?.message || "Failed To Fetch Order Details"));
+      });
+  }
 });
 
 export const { removeErrors, removeSuccess } = orderSlice.actions;
