@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import products from "razorpay/dist/types/products";
+import axios from 'axios'
 
 // Fetch all products
 export const fetchAdminProducts = createAsyncThunk(
