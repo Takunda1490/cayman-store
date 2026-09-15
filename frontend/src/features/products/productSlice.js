@@ -44,7 +44,7 @@ export const createReview = createAsyncThunk(
     try {
       const config ={
         headers:{
-          'Content-Type':'application.json'
+          'Content-Type':'application/json'
         }
       }
       const link = `/api/v1/review`;

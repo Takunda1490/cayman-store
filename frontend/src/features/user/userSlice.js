@@ -26,7 +26,7 @@ export const login = createAsyncThunk(
     try {
       const config = {
         headers: {
-          "Content-Type": "application.json",
+          "Content-Type": "application/json",
         },
       };
       const { data } = await axios.post(
@@ -103,7 +103,7 @@ export const updatePassword = createAsyncThunk(
     try {
       const config = {
         headers: {
-          "Content-Type": "application.json",
+          "Content-Type": "application/json",
         },
       };
       const { data } = await axios.put(
@@ -124,7 +124,7 @@ export const forgotPassword = createAsyncThunk(
     try {
       const config = {
         headers: {
-          "Content-Type": "application.json",
+          "Content-Type": "application/json",
         },
       };
       const { data } = await axios.post(
@@ -149,7 +149,7 @@ export const resetPassword = createAsyncThunk(
     try {
       const config = {
         headers: {
-          "Content-Type": "application.json",
+          "Content-Type": "application/json",
         },
       };
       const { data } = await axios.post(

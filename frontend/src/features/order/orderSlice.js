@@ -9,7 +9,7 @@ export const createOrder = createsAsyncThunk(
     try {
       const config = {
         headers: {
-          "Content-type": "application.json",
+          "Content-type": "application/json",
         },
       };
       const { data } = await axios.post("/api/v1/new/order", order, config);
