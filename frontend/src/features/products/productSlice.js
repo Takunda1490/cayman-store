@@ -37,6 +37,25 @@ export const getProductDetails = createAsyncThunk(
   },
 );
 
+// Submit Review
+export const createReview = createAsyncThunk(
+  "product/createReview",
+  async ({rating,comment,productId}, { rejectWithValue }) => {
+    try {
+      const config ={
+        headers:{
+          'Content-Type':'application.json'
+        }
+      }
+      const link = `/api/v1/review`;
+      const { data } = await axios.put(link,{rating,comment,productId},config);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "An error occured");
+    }
+  },
+);
+
 const productSlice = createSlice({
   name: "product",
   initialState: {
@@ -47,20 +66,25 @@ const productSlice = createSlice({
     product: null,
     resultsPerPage: 4,
     totalPages: 0,
+    reviewSuccess: false,
+    reviewLoading: false,
   },
   reducers: {
     removeErrors: (state) => {
       state.error = null;
     },
+    removeSuccess: (state) => {
+      state.reviewSuccess = false;
+    },
   },
   extraReducers: (builder) => {
+
+    // user get product cases
     builder
       .addCase(getProduct.pending, (state) => {
         ((state.loading = true), (state.error = null));
       })
       .addCase(getProduct.fulfilled, (state, action) => {
-        console.log("Fulfilled action payload", action.payload);
-
         state.loading = false;
         state.error = null;
         state.products = action.payload.products;
@@ -74,14 +98,13 @@ const productSlice = createSlice({
         state.products = [];
       });
 
+// user product details cases
     builder
       .addCase(getProductDetails, pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(getProductDetails.fulfilled, (state, action) => {
-        console.log("Product Details", action.payload);
-
         state.loading = false;
         state.error = null;
         state.product = action.payload.product;
@@ -90,8 +113,23 @@ const productSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Something went wrong";
       });
-  },
-});
 
-export const { removeErrors } = productSlice.actions;
+// user create review cases
+    builder
+      .addCase(createReview, pending, (state) => {
+        state.reviewLoading = true;
+        state.error = null;
+      })
+      .addCase(createReview.fulfilled, (state, action) => {
+        state.reviewloading = false;
+        state.reviewSuccess = true;
+      })
+      .addCase(createReview.rejected, (state, action) => {
+        state.reviewLoading = false;
+        state.error = action.payload || "Something went wrong";
+      })
+  }
+})
+
+export const { removeErrors,removeSuccess } = productSlice.actions;
 export default productSlice.reducer;
