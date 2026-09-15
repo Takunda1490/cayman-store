@@ -13,7 +13,7 @@ import Loader from '../components/Loader'
 import orders from 'razorpay/dist/types/orders'
 
 function MyOrders() {
-    const {ordrs,loading,error} = useSelector(state => state.order)
+    const {orders,loading,error} = useSelector(state => state.order)
     const dispatch = useDispatch()
 
     useEffect(()=>{
