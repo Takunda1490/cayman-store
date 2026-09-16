@@ -1,12 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import axios from 'axios'
+import axios from "axios";
 
 // Fetch all products
 export const fetchAdminProducts = createAsyncThunk(
   "product/fetchAdminProducts",
   async (_, { rejectWithValue }) => {
     try {
-      const link = "/api/v1/admin/products"
+      const link = "/api/v1/admin/products";
 
       const { data } = await axios.get(link);
       return data;
@@ -14,6 +14,26 @@ export const fetchAdminProducts = createAsyncThunk(
       return rejectWithValue(
         error.response?.data || "Error while fetching products",
       );
+    }
+  },
+);
+
+// Create product
+export const createProduct = createAsyncThunk(
+  "product/createProduct",
+  async (productData_, { rejectWithValue }) => {
+    try {
+      const config = {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      };
+      const link = "/api/v1/admin/product/create";
+
+      const { data } = await axios.post(link, productData, config);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Product creation failed");
     }
   },
 );
@@ -35,7 +55,7 @@ const adminSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // user get product cases
+    // admin get product cases
     builder
       .addCase(fetchAdminProducts.pending, (state) => {
         ((state.loading = true), (state.error = null));
@@ -49,23 +69,23 @@ const adminSlice = createSlice({
         state.error = action.payload || "Error while fetching products";
       });
 
-    // user product details cases
+    // admin create product cases
     builder
-      .addCase(getProductDetails, pending, (state) => {
+      .addCase(createProduct, pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getProductDetails.fulfilled, (state, action) => {
+      .addCase(createProduct.fulfilled, (state, action) => {
         state.loading = false;
-        state.error = null;
-        state.product = action.payload.product;
+        state.success = action.payload.success;
+        state.products.push(action.payload.product);
       })
-      .addCase(getProductDetails.rejected, (state, action) => {
+      .addCase(createProduct.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Something went wrong";
+        state.error = action.payload || "Product creation failed";
       });
 
-    // user create review cases
+    // admin create review cases
     builder
       .addCase(createReview, pending, (state) => {
         state.reviewLoading = true;
