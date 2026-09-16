@@ -2,9 +2,30 @@ import Product from "../models/productModel.js";
 import HandleError from "../utils/handleError.js";
 import handleAsyncError from "../middleware/handleAsyncError.js";
 import APIFunctionality from "../utils/apiFunctionality.js";
+import { v2 as cloudinary } from "cloudinary";
 
 // Creating Products
 export const createProducts = handleAsyncError(async (req, res, next) => {
+  let image = [];
+  if (typeof req.body.image === "string") {
+    image.push(req.body.image);
+  } else {
+    image = req.body.image;
+  }
+
+  const imageLinks = [];
+  for (let i = 0; i < image.length; i++) {
+    const result = await cloudinary.uploader.upload(image[i], {
+      folder: "products",
+    });
+    imageLinks.push({
+      public_id: result.public_id,
+      url: secure_url,
+    });
+  }
+
+  req.body.image = imageLinks;
+
   req.body.user = req.user.id;
 
   const product = await Product.create(req.body);
@@ -137,55 +158,56 @@ export const createReviewForProduct = handleAsyncError(
 );
 
 // getting reviews
-export const getProductReviews = handleAsyncError(
-  async (req, res, next) => { 
-    const product = await Product.findById(productId);
+export const getProductReviews = handleAsyncError(async (req, res, next) => {
+  const product = await Product.findById(productId);
 
-    if(!product){
-      return next(new HandleError("Product not found", 400))
-    }
+  if (!product) {
+    return next(new HandleError("Product not found", 400));
+  }
 
-    res.status(200).json({
-      success: true,
-      reviews:product.reviews,
-      product,
-    });
-  },
-);
-
-// deleting reviews
-export const deleteReview = handleAsyncError(
-  async (req, res, next) => { 
-    const product = await Product.findById(req.query.productId);
-
-    if(!product){
-      return next(new HandleError("Product not found", 400))
-    }
-
-    const reviews = product.reviews.filter(review._id.toString()!==req.query.id.toString())
-    let sum = 0
-    reviews.forEach(review=>{
-      sum+=review.rating
-
-    })
-
-const ratings = review.length > 0 ? sum / review.length : 0
-const numOfReviews = reviews.length
-await Product.findByIdAndUpdate(req.query.productId, {
-  reviews,
-  ratings,
-  numOfReviews
-}, {
-  new:true,
-  runValidators:true
+  res.status(200).json({
+    success: true,
+    reviews: product.reviews,
+    product,
+  });
 });
 
-    res.status(200).json({
-      success: true,
-      message: "Review deleted successfully"
-    });
-  },
-);
+// deleting reviews
+export const deleteReview = handleAsyncError(async (req, res, next) => {
+  const product = await Product.findById(req.query.productId);
+
+  if (!product) {
+    return next(new HandleError("Product not found", 400));
+  }
+
+  const reviews = product.reviews.filter(
+    review._id.toString() !== req.query.id.toString(),
+  );
+  let sum = 0;
+  reviews.forEach((review) => {
+    sum += review.rating;
+  });
+
+  const ratings = review.length > 0 ? sum / review.length : 0;
+  const numOfReviews = reviews.length;
+  await Product.findByIdAndUpdate(
+    req.query.productId,
+    {
+      reviews,
+      ratings,
+      numOfReviews,
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Review deleted successfully",
+  });
+});
 
 // Admin - getting all products
 export const getAdminProducts = handleAsyncError(async (req, res, next) => {
