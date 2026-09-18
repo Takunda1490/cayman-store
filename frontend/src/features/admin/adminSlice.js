@@ -3,7 +3,7 @@ import axios from "axios";
 
 // Fetch all products
 export const fetchAdminProducts = createAsyncThunk(
-  "product/fetchAdminProducts",
+  "admin/fetchAdminProducts",
   async (_, { rejectWithValue }) => {
     try {
       const link = "/api/v1/admin/products";
@@ -20,7 +20,7 @@ export const fetchAdminProducts = createAsyncThunk(
 
 // Create product
 export const createProduct = createAsyncThunk(
-  "product/createProduct",
+  "admin/createProduct",
   async (productData_, { rejectWithValue }) => {
     try {
       const config = {
@@ -38,6 +38,56 @@ export const createProduct = createAsyncThunk(
   },
 );
 
+// Update product
+export const updateProduct = createAsyncThunk(
+  "admin/updateProduct",
+  async ({ id, formData }, { rejectWithValue }) => {
+    try {
+      const config = {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      };
+      const link = `/api/v1/admin/product/${id}`;
+
+      const { data } = await axios.put(link, formData, config);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Product update failed");
+    }
+  },
+);
+
+// Delete product
+export const deleteProduct = createAsyncThunk(
+  "admin/deleteProduct",
+  async (productId, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/product/${productId}`;
+
+      const { data } = await axios.delete(link);
+      return { productId };
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Product deletion failed");
+    }
+  },
+);
+
+// Fetch all users
+export const fetchUsers = createAsyncThunk(
+  "admin/fetchUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/users`;
+
+      const { data } = await axios.delete(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Failed To Fetch Users");
+    }
+  },
+);
+
 const adminSlice = createSlice({
   name: "admin",
   initialState: {
@@ -45,6 +95,9 @@ const adminSlice = createSlice({
     success: false,
     loading: false,
     error: null,
+    product: {},
+    deleting: {},
+    users: [],
   },
   reducers: {
     removeErrors: (state) => {
@@ -71,7 +124,7 @@ const adminSlice = createSlice({
 
     // admin create product cases
     builder
-      .addCase(createProduct, pending, (state) => {
+      .addCase(createProduct.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
@@ -85,19 +138,55 @@ const adminSlice = createSlice({
         state.error = action.payload || "Product creation failed";
       });
 
-    // admin create review cases
+    // admin update product cases
     builder
-      .addCase(createReview, pending, (state) => {
-        state.reviewLoading = true;
+      .addCase(updateProduct.pending, (state) => {
+        state.loading = true;
         state.error = null;
       })
-      .addCase(createReview.fulfilled, (state, action) => {
-        state.reviewloading = false;
-        state.reviewSuccess = true;
+      .addCase(updateProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = action.payload.success;
+        state.product = action.payload.product;
       })
-      .addCase(createReview.rejected, (state, action) => {
+      .addCase(updateProduct.rejected, (state, action) => {
         state.reviewLoading = false;
-        state.error = action.payload || "Something went wrong";
+        state.error = action.payload || "Product update failed";
+      });
+
+    // admin delete product cases
+    builder
+      .addCase(deleteProduct.pending, (state, action) => {
+        const productId = action.meta.arg;
+        state.deleting[productId] = true;
+        state.error = null;
+      })
+      .addCase(deleteProduct.fulfilled, (state, action) => {
+        const productId = action.payload.productId;
+        state.deleting[productId] = false;
+        state.products = state.products.filter(
+          (product) => product._id !== productId,
+        );
+      })
+      .addCase(deleteProduct.rejected, (state, action) => {
+        const productId = action.meta.arg;
+        state.deleting[productId] = false;
+        state.error = action.payload || "Product deletion failed";
+      });
+
+    // admin fetch users cases
+    builder
+      .addCase(fetchUsers.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        state.loading = false;
+        state.users = action.payload.users;
+      })
+      .addCase(fetchUsers.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed To Fetch Users";
       });
   },
 });
