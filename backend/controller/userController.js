@@ -247,16 +247,15 @@ export const updateUserRole = handleAsyncError(async (req, res, next) => {
 
 // Admin - delete user profile
 export const deleteUser = handleAsyncError(async (req, res, next) => {
-  const {role} = req.body
-  const newUserData = {
-    role 
-  }
-
   const user = await User.findById(req.params.id)
 
   if(!user){
     return next(new HandleError(`User doesn't exist`,400))
   }
+
+const imageId=user.avatar.public_id
+await cloudinary.uploader.destroy(imageId)
+
 await User.findByIdAndDelete(req.params.id);
     res.status(200).json({
       success:true,
