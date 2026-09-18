@@ -80,10 +80,40 @@ export const fetchUsers = createAsyncThunk(
     try {
       const link = `/api/v1/admin/users`;
 
-      const { data } = await axios.delete(link);
+      const { data } = await axios.get(link);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed To Fetch Users");
+    }
+  },
+);
+
+// Fetch single users
+export const getSingleUser = createAsyncThunk(
+  "admin/getSingleUser",
+  async (id, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/user/${id}`;
+
+      const { data } = await axios.get(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Failed To Fetch User");
+    }
+  },
+);
+
+// Update user role
+export const updateUserRole = createAsyncThunk(
+  "admin/updateUserRole",
+  async ({userId,role}, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/user/${userId}`;
+
+      const { data } = await axios.put(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "Failed To Update User Role");
     }
   },
 );
@@ -98,6 +128,7 @@ const adminSlice = createSlice({
     product: {},
     deleting: {},
     users: [],
+    user:{}
   },
   reducers: {
     removeErrors: (state) => {
@@ -150,7 +181,7 @@ const adminSlice = createSlice({
         state.product = action.payload.product;
       })
       .addCase(updateProduct.rejected, (state, action) => {
-        state.reviewLoading = false;
+        state.loading = false;
         state.error = action.payload || "Product update failed";
       });
 
@@ -188,7 +219,67 @@ const adminSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Failed To Fetch Users";
       });
-  },
+
+    // admin fetch single user cases
+    builder
+      .addCase(getSingleUser.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getSingleUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+      })
+      .addCase(getSingleUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed To Fetch User";
+      });
+
+    // admin update user role cases
+    builder
+      .addCase(updateUserRole.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateUserRole.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = action.payload.success
+      })
+      .addCase(updateUserRole.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed To Update User Role";
+      });
+
+      // admin fetch single user cases
+    builder
+      .addCase(getSingleUser.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getSingleUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+      })
+      .addCase(getSingleUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed To Fetch User";
+      });
+
+      // admin fetch single user cases
+    builder
+      .addCase(getSingleUser.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getSingleUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+      })
+      .addCase(getSingleUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed To Fetch User";
+      });
+  }
 });
 
 export const { removeErrors, removeSuccess } = adminSlice.actions;

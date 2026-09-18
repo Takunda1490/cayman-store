@@ -22,6 +22,7 @@ import ProductsList from "./Admin/ProductsList";
 import CreateProduct from "./Admin/CreateProduct";
 import UpdateProduct from "./Admin/UpdateProduct";
 import UsersList from "./Admin/UsersList";
+import UpdateRole from "./Admin/UpdateRole";
 
 
 function App() {
@@ -107,9 +108,11 @@ function App() {
         />
         <Route
           path="/admin/users"
-          element={
-            <ProtectedRoute element={<UsersList />} adminOnly={true} />
-          }
+          element={<ProtectedRoute element={<UsersList />} adminOnly={true} />}
+        />
+        <Route
+          path="/admin/user/:userId"
+          element={<ProtectedRoute element={<UpdateRole />} adminOnly={true} />}
         />
       </Routes>
       {isAuthenticated && <UserDashboard user={user} />}
