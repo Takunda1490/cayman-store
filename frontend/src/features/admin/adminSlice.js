@@ -110,7 +110,7 @@ export const updateUserRole = createAsyncThunk(
     try {
       const link = `/api/v1/admin/user/${userId}`;
 
-      const { data } = await axios.put(link);
+      const { data } = await axios.put(link,{role});
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed To Update User Role");
