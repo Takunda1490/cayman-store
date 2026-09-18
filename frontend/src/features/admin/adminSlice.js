@@ -118,6 +118,23 @@ export const updateUserRole = createAsyncThunk(
   },
 );
 
+// Delete user profile
+export const deleteUser = createAsyncThunk(
+  "admin/deleteUser",
+  async (userId, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/user/${userId}`;
+
+      const { data } = await axios.delete(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || "Failed To Delete User",
+      );
+    }
+  },
+);
+
 const adminSlice = createSlice({
   name: "admin",
   initialState: {
@@ -128,7 +145,8 @@ const adminSlice = createSlice({
     product: {},
     deleting: {},
     users: [],
-    user:{}
+    user:{},
+    message:null,
   },
   reducers: {
     removeErrors: (state) => {
@@ -137,6 +155,9 @@ const adminSlice = createSlice({
     removeSuccess: (state) => {
       state.success = false;
     },
+    clearMesssage:(state)=>{
+      state.message = null 
+    }
   },
   extraReducers: (builder) => {
     // admin get product cases
@@ -243,26 +264,26 @@ const adminSlice = createSlice({
       })
       .addCase(updateUserRole.fulfilled, (state, action) => {
         state.loading = false;
-        state.success = action.payload.success
+        state.message = action.payload.message
       })
       .addCase(updateUserRole.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || "Failed To Update User Role";
       });
 
-      // admin fetch single user cases
+      // admin delete user cases
     builder
-      .addCase(getSingleUser.pending, (state, action) => {
+      .addCase(deleteUser.pending, (state, action) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getSingleUser.fulfilled, (state, action) => {
+      .addCase(deleteUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload.user;
       })
-      .addCase(getSingleUser.rejected, (state, action) => {
+      .addCase(deleteUser.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Failed To Fetch User";
+        state.error = action.payload || "Failed To Delete User";
       });
 
       // admin fetch single user cases
@@ -282,5 +303,5 @@ const adminSlice = createSlice({
   }
 });
 
-export const { removeErrors, removeSuccess } = adminSlice.actions;
+export const { removeErrors, removeSuccess,clearMesssage } = adminSlice.actions;
 export default adminSlice.reducer;
