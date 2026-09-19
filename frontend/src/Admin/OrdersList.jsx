@@ -45,7 +45,7 @@ function OrdersList() {
       dispatch(removeErrors());
     }
     if (success) {
-      toast.success(message, { position: "top-center" }, { autoClose: 3000 });
+      toast.success(message, { position: "top-center",autoClose: 3000 });
       dispatch(removeSuccess());
       dispatch(clearMesssage());
           dispatch(fetchAllOrders());

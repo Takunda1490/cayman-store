@@ -157,10 +157,32 @@ export const deleteOrder = createAsyncThunk(
     try {
       const link = `/api/v1/admin/order/${id}`;
 
-      const { data } = await axios.get(link);
+      const { data } = await axios.delete(link);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed To Delete Order");
+    }
+  },
+);
+
+// Update order Status
+export const updateOrderStatus = createAsyncThunk(
+  "admin/updateOrderStatus",
+  async ({ orderId, status }, { rejectWithValue }) => {
+    try {
+      const config = {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      };
+      const link = `/api/v1/admin/order/${orderId}`;
+
+      const { data } = await axios.put(link, { status }, config);
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || "Failed to update order status",
+      );
     }
   },
 );
@@ -178,7 +200,8 @@ const adminSlice = createSlice({
     user: {},
     message: null,
     orders: [],
-    totalAmount:0,
+    totalAmount: 0,
+    order: {},
   },
   reducers: {
     removeErrors: (state) => {
@@ -327,14 +350,14 @@ const adminSlice = createSlice({
       .addCase(fetchAllOrders.fulfilled, (state, action) => {
         state.loading = false;
         state.orders = action.payload.orders;
-        state.totalAmount = action.payload.totalAmount
+        state.totalAmount = action.payload.totalAmount;
       })
       .addCase(fetchAllOrders.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || "Failed To Fetch Orders";
       });
 
-      //admin delete order cases
+    //admin delete order cases
     builder
       .addCase(deleteOrder.pending, (state, action) => {
         state.loading = true;
@@ -343,26 +366,28 @@ const adminSlice = createSlice({
       .addCase(deleteOrder.fulfilled, (state, action) => {
         state.loading = false;
         state.success = action.payload.success;
-         state.message = action.payload.message;
+        state.message = action.payload.message;
       })
       .addCase(deleteOrder.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || "Failed To Delete Order";
       });
 
-/*     builder
-      .addCase(getSingleUser.pending, (state, action) => {
+    //admin update order status cases
+    builder
+      .addCase(updateOrderStatus.pending, (state, action) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getSingleUser.fulfilled, (state, action) => {
+      .addCase(updateOrderStatus.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload.user;
+        state.success = action.payload.success;
+        state.order = action.payload.order;
       })
-      .addCase(getSingleUser.rejected, (state, action) => {
+      .addCase(updateOrderStatus.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Failed To Fetch User";
-      }); */
+        state.error = action.payload || "Failed to update order status";
+      });
 
     /* builder
       .addCase(getSingleUser.pending, (state, action) => {
