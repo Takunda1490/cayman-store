@@ -7,31 +7,59 @@ import { Link } from "react-router-dom";
 import { Delete, Edit } from "@mui/icons-material";
 import Loader from "../components/Loader";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAllOrders, removeErrors } from "../features/admin/adminSlice";
+import {
+  clearMesssage,
+  deleteOrder,
+  fetchAllOrders,
+  removeErrors,
+  removeSuccess,
+} from "../features/admin/adminSlice";
 import { toast } from "react-toastify";
 
 function OrdersList() {
-    const {orders, loading, error}= useSelector(state =>state.admin)
-    const dispatch = useDispatch()
+  const { orders, loading, error, success, message } = useSelector(
+    (state) => state.admin,
+  );
+  const dispatch = useDispatch();
 
-    useEffect(()=>{
-        dispatch(fetchAllOrders())
-    },[dispatch])
+  useEffect(() => {
+    dispatch(fetchAllOrders());
+  }, [dispatch]);
 
-    useEffect(()=>{
-          if(error){
-            toast.error(error.message, {position:'top-center'},{autoClose:3000})
-            dispatch(removeErrors())
-          }
-        },[dispatch,error])
+  const handleDelete = (id) => {
+    const confirm = window.confirm(
+      "Are you sure you want to delete this order?",
+    );
+    if (confirm) {
+      dispatch(deleteOrder(id));
+    }
+  };
 
-        if(orders && orders.length===0){
-            return(
-                <div className="no-orders-container">
-                    <p>No Orders Found</p>
-                </div>
-            )
-        }
+  useEffect(() => {
+    if (error) {
+      toast.error(
+        error.message,
+        { position: "top-center" },
+        { autoClose: 3000 },
+      );
+      dispatch(removeErrors());
+    }
+    if (success) {
+      toast.success(message, { position: "top-center" }, { autoClose: 3000 });
+      dispatch(removeSuccess());
+      dispatch(clearMesssage());
+          dispatch(fetchAllOrders());
+
+    }
+  }, [dispatch, error,success,message]);
+
+  if (orders && orders.length === 0) {
+    return (
+      <div className="no-orders-container">
+        <p>No Orders Found</p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -61,7 +89,9 @@ function OrdersList() {
                       <tr key={order._id}>
                         <td>{index + 1}</td>
                         <td>{order._id}</td>
-                        <td className={`order-status ${order.orderStatus.toLowerCase()}`}>
+                        <td
+                          className={`order-status ${order.orderStatus.toLowerCase()}`}
+                        >
                           {order.orderStatus}
                         </td>
                         <td>${order.totalPrice.toFixed(2)}</td>
@@ -73,7 +103,10 @@ function OrdersList() {
                           >
                             <Edit />
                           </Link>
-                          <button className="action-icon delete-icon">
+                          <button
+                            className="action-icon delete-icon"
+                            onClick={handleDelete(order._id)}
+                          >
                             <Delete />
                           </button>
                         </td>

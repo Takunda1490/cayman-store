@@ -334,6 +334,7 @@ const adminSlice = createSlice({
         state.error = action.payload || "Failed To Fetch Orders";
       });
 
+      //admin delete order cases
     builder
       .addCase(deleteOrder.pending, (state, action) => {
         state.loading = true;
