@@ -204,6 +204,23 @@ export const fetchProductReviews = createAsyncThunk(
   },
 );
 
+// Fetch All Reviews
+export const fetchProductReviews = createAsyncThunk(
+  "admin/fetchProductReviews",
+  async (productId, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/reviews?id=${productId}`;
+
+      const { data } = await axios.get(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || "Failed To Fetch Product Reviews",
+      );
+    }
+  },
+);
+
 const adminSlice = createSlice({
   name: "admin",
   initialState: {
