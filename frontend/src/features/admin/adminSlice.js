@@ -187,6 +187,23 @@ export const updateOrderStatus = createAsyncThunk(
   },
 );
 
+// Fetch All Reviews
+export const fetchProductReviews = createAsyncThunk(
+  "admin/fetchProductReviews",
+  async (productId, { rejectWithValue }) => {
+    try {
+      const link = `/api/v1/admin/reviews?id=${productId}`;
+
+      const { data } = await axios.get(link);
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || "Failed To Fetch Product Reviews",
+      );
+    }
+  },
+);
+
 const adminSlice = createSlice({
   name: "admin",
   initialState: {
@@ -202,6 +219,7 @@ const adminSlice = createSlice({
     orders: [],
     totalAmount: 0,
     order: {},
+    reviews: [],
   },
   reducers: {
     removeErrors: (state) => {
@@ -389,19 +407,22 @@ const adminSlice = createSlice({
         state.error = action.payload || "Failed to update order status";
       });
 
-    /* builder
-      .addCase(getSingleUser.pending, (state, action) => {
+      //admin fetch reviews cases
+    builder
+      .addCase(fetchProductReviews.pending, (state, action) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getSingleUser.fulfilled, (state, action) => {
+      .addCase(fetchProductReviews.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload.user;
+        state.success = action.payload.success;
+                state.reviews = action.payload.reviews;
+
       })
-      .addCase(getSingleUser.rejected, (state, action) => {
+      .addCase(fetchProductReviews.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Failed To Fetch User";
-      }); */
+        state.error = action.payload || "Failed To Fetch Product Reviews";
+      });
 
     /* builder
       .addCase(getSingleUser.pending, (state, action) => {

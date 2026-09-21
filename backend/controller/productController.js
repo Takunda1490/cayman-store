@@ -202,8 +202,7 @@ export const getProductReviews = handleAsyncError(async (req, res, next) => {
 
   res.status(200).json({
     success: true,
-    reviews: product.reviews,
-    product,
+    reviews: product.reviews
   });
 });
 
