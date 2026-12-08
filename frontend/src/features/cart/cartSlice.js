@@ -79,7 +79,7 @@ const cartSlice = createSlice({
         ((state.loading = false), (state.error = null), (state.success = true));
         localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
       })
-      .addCase(addItemsToCart.rejected, (state) => {
+      .addCase(addItemsToCart.rejected, (state, action) => {
         ((state.loading = false),
           (state.error = action.payload || "An error occured"));
       });
