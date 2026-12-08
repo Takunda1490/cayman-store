@@ -15,7 +15,7 @@ function Register() {
   const [avatar, setAvatar] = useState("");
   const [avatarPreview, setAvatarPreview] = useState("./images/profile.png");
   const { name, email, password } = user;
-  const { success, state, error } = useSelector((state) => state.user);
+  const { success, loading, error } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate()
 
