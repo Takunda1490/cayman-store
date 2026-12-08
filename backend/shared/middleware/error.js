@@ -4,7 +4,13 @@ export default (err,req,res,next)=>{
     err.statusCode = err.statusCode || 500;
     err.message = err.message || "Internal Server Error";
     
-// Cast error
+// validation error
+if (err.name === "ValidationError") {
+  const message = Object.values(err.errors)
+    .map((e) => e.message)
+    .join(", ");
+  err = new HandleError(message, 400);
+}
 
 if(err.name==='CastError'){
     const message = `This is invalid resource ${err.path}`

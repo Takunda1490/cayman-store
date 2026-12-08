@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import "../UserStyles/UserDashboard.css";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import { logout, removeErrors, removeSuccess } from "../features/user/userSlice";
 
 function UserDashboard(user) {
   const dispatch = useDispatch();
@@ -22,7 +23,7 @@ function UserDashboard(user) {
     { name: "Logout", funcName: logoutUser },
   ];
 
-  if (user.role === "admin") {
+  if (user?.role === "admin") {
     options.unshift({
       name: "Admin Dashboard",
       funcName: dashboard,
@@ -70,7 +71,7 @@ function UserDashboard(user) {
       <div className="dashboard-container">
         <div className="profile-header" onClick={toggleMenu}>
           <img
-            src={user.avatar.url ? user.avatar.url : "./images/profile.png"}
+            src={user?.avatar?.url || "./images/profile.png"}
             alt="Profile Picture"
             className="profile-avatar"
           />

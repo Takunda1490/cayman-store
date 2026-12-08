@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import '../UserStyles/Profile.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux';

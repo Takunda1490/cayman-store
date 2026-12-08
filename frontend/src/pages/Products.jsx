@@ -57,7 +57,6 @@ function Products() {
 
   const handleCategoryClick = (category) => {
     const newSearchParams = new URLSearchParams(location.search);
-    newSearchParams.set("page", page);
     newSearchParams.delete("page");
     navigate(`?${newSearchParams.toString()}`);
   };

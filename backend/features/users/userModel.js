@@ -33,11 +33,9 @@ const userSchema = new mongoose.Schema(
     avatar: {
       public_id: {
         type: String,
-        required: true,
       },
       url: {
         type: String,
-        required: true,
       },
     },
     role: {
@@ -51,15 +49,11 @@ const userSchema = new mongoose.Schema(
 );
 
 //Password hashing
-userSchema.pre("save", async function (next) {
-  //1st - updating profile(name, email, image)
-  // hashed password
-  //2nd - update password
+userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
   this.password = await bcryptjs.hash(this.password, 10);
-  next();
 });
 
 userSchema.methods.getJWTToken = function () {

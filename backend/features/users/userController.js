@@ -4,30 +4,35 @@ import HandleError from "../../shared/utils/handleError.js";
 import { sendToken } from "../../shared/utils/jwtToken.js";
 import { sendEmail } from "../../shared/utils/sendEmail.js";
 import crypto from "crypto";
-import { v2 as cloudinary } from "cloudinary";
+import { imagekitInstance } from "../../server.js";
 
 
 // register user
-export const registerUser = handleAsyncError(async (req, res, next) => {
-  const { name, email, password,avatar } = req.body;
-  const myCloud = await cloudinary.uploader.upload(avatar,{
-    folder:'avatar',
-    width:150,
-    crop:'scale'
+export const registerUser = handleAsyncError(async (req, res) => {
+  try {
+    const { name, email, password, avatar } = req.body;
+    let avatarData = { public_id: "", url: "" };
+    if (avatar) {
+      const myCloud = await imagekitInstance.files.upload({
+        file: avatar,
+        fileName: `avatar_${Date.now()}`,
+        folder: "avatars",
+      });
+      avatarData = { public_id: myCloud.file_id, url: myCloud.url };
+    }
 
-  })
+    const user = await User.create({
+      name,
+      email,
+      password,
+      avatar: avatarData,
+    });
 
-  const user = await User.create({
-    name,
-    email,
-    password,
-    avatar: {
-      public_id: myCloud.public_id,
-      url: myCloud.secure_url,
-    },
-  });
-
-  sendToken(user, 201, res);
+    sendToken(user, 201, res);
+  } catch (err) {
+    console.error("REGISTER ERROR:", err);
+    res.status(500).json({ success: false, message: err.message });
+  }
 });
 
 // login
@@ -52,7 +57,7 @@ export const loginUser = handleAsyncError(async (req, res, next) => {
 // logout
 export const logout = handleAsyncError(async (req, res, next) => {
   res.cookie("token", null, {
-    expire: new Date(Date.now()),
+    expires: new Date(Date.now()),
     httpOnly: true,
   });
   res.status(200).json({
@@ -171,20 +176,22 @@ export const updateProfile = handleAsyncError(async (req, res, next) => {
       return next(new HandleError("User not found", 404));
     }
 
-if (existingUser.avatar && existingUser.avatar.public_id) {
-  await cloudinary.uploader.destroy(existingUser.avatar.public_id);
-}
+if (avatar) {
+    if (existingUser.avatar && existingUser.avatar.public_id) {
+      await imagekitInstance.files.delete(existingUser.avatar.public_id);
+    }
 
-    const myCloud = await cloudinary.uploader.upload(avatar, {
-      folder: "avatar",
-      width: 150,
-      crop: "scale",
+    const myCloud = await imagekitInstance.files.upload({
+      file: avatar,
+      fileName: `avatar_${Date.now()}`,
+      folder: "avatars",
     })
 
     updateUserDetails.avatar={
-      public_id:myCloud.public_id,
-      url:myCloud.secure_url,
+      public_id:myCloud.file_id,
+      url:myCloud.url,
     }
+  }
   }
 
 
@@ -259,7 +266,7 @@ export const deleteUser = handleAsyncError(async (req, res, next) => {
   }
 
 const imageId=user.avatar.public_id
-await cloudinary.uploader.destroy(imageId)
+await imagekitInstance.files.delete(imageId)
 
 await User.findByIdAndDelete(req.params.id);
     res.status(200).json({

@@ -10,7 +10,7 @@ export const register = createAsyncThunk(
           "Content-Type": "multipart/form-data",
         },
       };
-      const { data } = await axios.post("api/v1/register", userData, config);
+      const { data } = await axios.post("/api/v1/register", userData, config);
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -30,7 +30,7 @@ export const login = createAsyncThunk(
         },
       };
       const { data } = await axios.post(
-        "api/v1/login",
+        "/api/v1/login",
         { email, password },
         config,
       );
@@ -47,7 +47,7 @@ export const loadUser = createAsyncThunk(
   "user/loadUser",
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await axios.get("api/v1/profile");
+      const { data } = await axios.get("/api/v1/profile");
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -62,9 +62,7 @@ export const logout = createAsyncThunk(
   "user/logout",
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await axios.post("api/v1/logout", {
-        withCredentials: true,
-      });
+      const { data } = await axios.post("/api/v1/logout", {}, { withCredentials: true });
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -84,7 +82,7 @@ export const updateProfile = createAsyncThunk(
         },
       };
       const { data } = await axios.put(
-        "api/v1/profile/update",
+        "/api/v1/profile/update",
         userData,
         config,
       );
@@ -107,7 +105,7 @@ export const updatePassword = createAsyncThunk(
         },
       };
       const { data } = await axios.put(
-        "api/v1/password/update",
+        "/api/v1/password/update",
         formData,
         config,
       );
@@ -128,7 +126,7 @@ export const forgotPassword = createAsyncThunk(
         },
       };
       const { data } = await axios.post(
-        "api/v1/password/forgot",
+        "/api/v1/password/forgot",
         email,
         config,
       );
@@ -153,7 +151,7 @@ export const resetPassword = createAsyncThunk(
         },
       };
       const { data } = await axios.post(
-        `api/v1/password/reset/${token}`,
+        `/api/v1/password/reset/${token}`,
         userData,
         config,
       );
@@ -250,7 +248,7 @@ const userSlice = createSlice({
         ((state.loading = true), (state.error = null));
       })
       .addCase(loadUser.fulfilled, (state, action) => {
-        ((state.loading = true),
+        ((state.loading = false),
           (state.error = null),
           (state.user = action.payload.user || null),
           (state.isAuthenticated = Boolean(action.payload?.user)));
@@ -284,7 +282,7 @@ const userSlice = createSlice({
         ((state.loading = true), (state.error = null));
       })
       .addCase(logout.fulfilled, (state, action) => {
-        ((state.loading = true),
+        ((state.loading = false),
           (state.error = null),
           (state.user = null),
           (state.isAuthenticated = false));
@@ -303,7 +301,7 @@ const userSlice = createSlice({
         ((state.loading = true), (state.error = null));
       })
       .addCase(updateProfile.fulfilled, (state, action) => {
-        ((state.loading = true),
+        ((state.loading = false),
           (state.error = null),
           (state.user = action.payload?.user || null),
           (state.success = action.payload?.success),

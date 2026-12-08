@@ -36,7 +36,7 @@ function Register() {
 
   const registerSubmit = (e) => {
     e.preventDefault();
-    if (!name || email || password) {
+    if (!name || !email || !password) {
       toast.error(
         "Please fill in all the required fields",
         { position: "top-center" },

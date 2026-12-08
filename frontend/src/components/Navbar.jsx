@@ -12,9 +12,9 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 
 function Navbar() {
-  const { isMenuOpen, seIsMenuOpen } = useState(false);
-  const { isSearchOpen, setIsSearchOpen } = useState(false);
-  const { searchQuery, setSearchQuery } = useState("");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const toggleSearch = () => setIsSearchOpen(!isSearchOpen);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const {isAuthenticated} = useSelector(state=>state.user);
