@@ -12,7 +12,7 @@ import {
 
 function Login() {
   const [loginEmail, setLoginEmail] = useState("");
-    const [loginPassword, setLoginEmail] = useState("");
+    const [loginPassword, setLoginPassword] = useState("");
     const {error,loading,success,isAuthenticated} = useSelector(state=>state.user)
     const dispatch = useDispatch()
     const navigate = useNavigate()

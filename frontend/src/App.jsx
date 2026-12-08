@@ -7,6 +7,7 @@ import Register from "./User/Register";
 import Login from "./User/Login";
 import UserDashboard from "./User/UserDashboard";
 import { useDispatch, useSelector } from "react-redux";
+import { loadUser } from "./features/user/userSlice";
 import Profile from "./User/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 import UpdatePassword from "./User/UpdatePassword";
@@ -14,10 +15,13 @@ import ForgotPassword from "./User/ForgotPassword";
 import ResetPassword from "./User/ResetPassword";
 import OrderConfirm from "./Cart/OrderConfirm";
 import Payment from "./Cart/Payment";
+import Cart from "./Cart/Cart";
+import Shipping from "./Cart/Shipping";
 import PaymentSuccess from "./Cart/PaymentSuccess";
 import MyOrders from "./Orders/MyOrders";
 import OrderDetails from "./Orders/OrderDetails";
 import Dashboard from "./Admin/Dashboard";
+import UpdateProfile from "./User/UpdateProfile";
 import ProductsList from "./Admin/ProductsList";
 import CreateProduct from "./Admin/CreateProduct";
 import UpdateProduct from "./Admin/UpdateProduct";
@@ -32,9 +36,7 @@ function App() {
   const { isAuthenticated, user } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   useEffect(() => {
-    if (isAuthenticated) {
-      dispatch(loadUser());
-    }
+    dispatch(loadUser());
   }, [dispatch]);
 
   return (

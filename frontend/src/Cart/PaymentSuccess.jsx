@@ -14,7 +14,7 @@ import Loader from '../components/Loader'
 
 function paymentSuccess() {
   const [searchParams]=useSearchParams()
-  const reference = searchParams.get('reference')
+  const reference = searchParams.get('reference') || sessionStorage.getItem("paynowReference")
   const {cartItems,shippingInfo} = useSelector(state=>state.cart)
     const { loading, success, error } = useSelector((state) => state.order);
 
@@ -44,6 +44,7 @@ function paymentSuccess() {
           })),
           paymentInfo: {
             id: reference,
+            paynowReference: reference,
             status: "succeded",
           },
           itemPrice: orderItem.subtotal,

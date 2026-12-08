@@ -6,7 +6,6 @@ import Footer from "../components/Footer";
 import CheckoutPath from "./CheckoutPath";
 import axios from "axios";
 import { useSelector } from "react-redux";
-import Razorpay from "razorpay";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
@@ -14,51 +13,29 @@ function Payment() {
   const orderItem = JSON.parse(sessionStorage.getItem("orderItem"));
   const { user } = useSelector((state) => state.user);
   const { shippingInfo } = useSelector((state) => state.cart);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const completePayment = async (amount) => {
-    try{
-    const { data: keyData } = await axios.get("/api/v1/getKey");
-    const { key } = keyData;
-    const { data: orderData } = await axios.post("/api/v1/payment/process", {
-      amount,
-    });
-    const { order } = orderData;
+    try {
+      const { data: orderData } = await axios.post("/api/v1/payment/process", {
+        amount,
+      });
 
-    const options = {
-      key,
-      amount,
-      currency: "USD",
-      name: "MERN Ecommerce Site",
-      description: "Online Store Payment Transaction",
-      order_id: order.id,
-      handler: async function(response){
-        const { data } = await axios.post("/api/v1/paymentVerification", {
-          razorpay_payment_id:response.razorpay_payment_id,
-          razorpay_order_id:response.razorpay_payment_id,
-          razorpay_signature:response.razorpay_signature,
-        });
-        if(data.success){
-          navigate(`/paymentSuccess?reference=${data.reference}`)
-        } else {
-          alert('Payment Verification Failed')
-        }
-      },
-      prefill: {
-        name: user.name,
-        email: user.email,
-        contact: shippingInfo.phoneNumber,
-      },
-      theme: {
-        color: "#F37254",
-      },
-    };
+      if (!orderData.success) {
+        toast.error("Payment initiation failed", { position: "top-center", autoClose: 3000 });
+        return;
+      }
 
-    const rzp = new Razorpay(options);
-    rzp.open();
-  } catch (error) {
-    toast.error(error.messsage, {position:'top-center', autoClose:3000})
-  }
+      sessionStorage.setItem("paynowReference", orderData.reference);
+
+      if (orderData.redirectUrl) {
+        window.location.href = orderData.redirectUrl;
+      } else {
+        toast.error("No redirect URL returned", { position: "top-center", autoClose: 3000 });
+      }
+    } catch (error) {
+      toast.error(error.message || "Payment failed", { position: "top-center", autoClose: 3000 });
+    }
   };
 
   return (

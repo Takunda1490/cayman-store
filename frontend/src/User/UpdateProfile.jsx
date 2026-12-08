@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import "../UserStyles/Form.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { error } from "winston";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { updateProfile } from "../features/user/userSlice";

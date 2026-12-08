@@ -6,7 +6,6 @@ import PageTitle from "../components/PageTitle";
 import Footer from "../components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 import { Delete } from "@mui/icons-material";
-import productModel from "../../../backend/models/productModel";
 import { useDispatch, useSelector } from "react-redux";
 import {
   clearMesssage,

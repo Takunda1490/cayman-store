@@ -33,7 +33,7 @@ function Rating(value,onRatingChange,disabled) {
     const generateStars =()=>{
         const stars=[]
         for(let i=1;i<=5;i++){
-            const isFilled = i<=(hoveredRating || selectedRating)
+            const isFilled = i <= (hoverRating || selectedRating)
             stars.push(
                 <span
                  key={i}

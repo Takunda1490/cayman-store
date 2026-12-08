@@ -13,7 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 function CreateProduct() {
-  const { success, loading, error } = (useSelector = (state) => state.admin);
+  const { success, loading, error } = useSelector((state) => state.admin);
   const dispatch = useDispatch();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");

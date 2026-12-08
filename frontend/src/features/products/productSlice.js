@@ -100,7 +100,7 @@ const productSlice = createSlice({
 
 // user product details cases
     builder
-      .addCase(getProductDetails, pending, (state) => {
+      .addCase(getProductDetails.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
@@ -116,7 +116,7 @@ const productSlice = createSlice({
 
 // user create review cases
     builder
-      .addCase(createReview, pending, (state) => {
+      .addCase(createReview.pending, (state) => {
         state.reviewLoading = true;
         state.error = null;
       })

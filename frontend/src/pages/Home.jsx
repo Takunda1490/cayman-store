@@ -6,6 +6,7 @@ import ImageSlider from "../components/ImageSlider";
 import Loader from "../components/Loader";
 import Product from "../components/Product";
 import PageTitle from "../components/PageTitle";
+import Footer from "../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
 import { getProduct, removeErrors } from "../features/products/productSlice";
 import { toast } from "react-toastify";

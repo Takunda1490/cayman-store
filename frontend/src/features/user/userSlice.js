@@ -318,15 +318,15 @@ const userSlice = createSlice({
 
     // update user password cases
     builder
-      .addCase(UpdatePassword.pending, (state) => {
+      .addCase(updatePassword.pending, (state) => {
         ((state.loading = true), (state.error = null));
       })
-      .addCase(UpdatePassword.fulfilled, (state, action) => {
+      .addCase(updatePassword.fulfilled, (state, action) => {
         ((state.loading = false),
           (state.error = null),
           (state.success = action.payload?.success));
       })
-      .addCase(UpdatePassword.rejected, (state, action) => {
+      .addCase(updatePassword.rejected, (state, action) => {
         ((state.loading = false),
           (state.error =
             action.payload?.message ||

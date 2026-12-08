@@ -10,7 +10,6 @@ import { useEffect } from 'react'
 import { getAllMyOrders, removeErrors } from '../features/order/orderSlice'
 import { toast } from 'react-toastify'
 import Loader from '../components/Loader'
-import orders from 'razorpay/dist/types/orders'
 
 function MyOrders() {
     const {orders,loading,error} = useSelector(state => state.order)

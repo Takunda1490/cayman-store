@@ -1,9 +1,9 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 // creating order
 
-export const createOrder = createsAsyncThunk(
+export const createOrder = createAsyncThunk(
   "order/createOrder",
   async (order, { rejectWithValue }) => {
     try {
@@ -22,7 +22,7 @@ export const createOrder = createsAsyncThunk(
 
 // getting user orders
 
-export const getAllMyOrders = createsAsyncThunk(
+export const getAllMyOrders = createAsyncThunk(
   "order/getAllMyOrders",
   async (_, { rejectWithValue }) => {
     try {
@@ -36,7 +36,7 @@ export const getAllMyOrders = createsAsyncThunk(
 
 // getting user order details
 
-export const getOrderDetails = createsAsyncThunk(
+export const getOrderDetails = createAsyncThunk(
   "order/getOrderDetails",
   async (orderID, { rejectWithValue }) => {
     try {

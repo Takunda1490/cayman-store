@@ -5,6 +5,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import SearchCartIcon from "@mui/icons-material/ShoppingCart";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import CloseIcon from "@mui/icons-material/Close";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import MenuIcon from "@mui/icons-material/Menu";
 import "../pageStyles/Search.css";
 import { useState } from "react";

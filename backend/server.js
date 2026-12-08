@@ -1,15 +1,19 @@
 import app from './app.js';
 import dotenv from 'dotenv';
 import { connectMongoDatabase } from './config/db.js';
-import { v2 as cloudinary } from "cloudinary";
-import Razorpay from 'razorpay';
+if (process.env.NODE_ENV !== "PRODUCTION") {
+  dotenv.config({ path: "backend/config/config.env" });
+}
+import { Paynow } from 'paynow';
+import ImageKit from '@imagekit/nodejs';
 
 dotenv.config({path:'backend/config/config.env'});
 connectMongoDatabase();
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_NAME,
-  api_key: process.env.API_KEY,
-  api_secret: process.env.API_SECRET,
+
+export const imagekitInstance = new ImageKit({
+  privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+  publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
+  urlEndpoint: process.env.IMAGEKIT_ENDPOINT,
 });
 
 // handle uncaught exception errors
@@ -21,14 +25,16 @@ process.on('uncaughtException', (err)=>{
 
 const port = process.env.PORT || 3000;
 
-export const instance = new Razorpay({
-  key_id: process.env.RAZORPAY_API_KEY,
-  key_secret: process.env.RAZORPAY_API_SECRET
-});
+export const paynowInstance = new Paynow(
+  process.env.PAYNOW_INTEGRATION_ID,
+  process.env.PAYNOW_INTEGRATION_KEY,
+  process.env.PAYNOW_RESULT_URL,
+  process.env.PAYNOW_RETURN_URL
+);
 
 const server = app.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
-    
+
 })
 console.log();
 
