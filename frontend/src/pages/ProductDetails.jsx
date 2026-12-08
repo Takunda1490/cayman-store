@@ -159,7 +159,7 @@ function ProductDetails() {
         <div className="product-detail-container">
           <div className="product-image-container">
             <img
-              src={selectedImage}
+              src={selectedImage || null}
               alt={product.name}
               className="product-detail-image"
             />
