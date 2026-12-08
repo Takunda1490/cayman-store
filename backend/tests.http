@@ -1,0 +1,53 @@
+### Get all products
+GET http://localhost:8000/api/v1/products?page=1
+
+### Get single product
+GET http://localhost:8000/api/v1/product/6a85873812398ad54566a218
+
+### Register user
+POST http://localhost:8000/api/v1/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "password123",
+  "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+}
+
+### Login
+POST http://localhost:8000/api/v1/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Get profile (requires cookie)
+GET http://localhost:8000/api/v1/profile
+
+### Forgot password
+POST http://localhost:8000/api/v1/password/forgot
+Content-Type: application/json
+
+{
+  "email": "test@example.com"
+}
+
+### Get PayNow key
+GET http://localhost:8000/api/v1/getKey
+
+### Create order
+POST http://localhost:8000/api/v1/new/order
+Content-Type: application/json
+
+{
+  "shippingInfo": { "address": "1 Main St", "city": "Harare", "state": "Harare", "country": "Zimbabwe", "pinCode": 12345, "phoneNo": 771234567 },
+  "orderItems": [{ "name": "Product1", "price": 100, "quantity": 1, "image": "url", "product": "6a85873812398ad54566a218" }],
+  "paymentInfo": { "id": "pay_1", "status": "succeeded" },
+  "itemPrice": 100,
+  "taxPrice": 0,
+  "shippingPrice": 0,
+  "totalPrice": 100
+}
