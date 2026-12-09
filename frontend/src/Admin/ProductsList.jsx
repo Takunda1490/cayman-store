@@ -24,7 +24,7 @@ function ProductsList() {
               position: "top-center",
               autoClose: 3000,
             });
-            dispatch(removeErrors)
+            dispatch(removeErrors());
         }
     },[dispatch,error])
 
@@ -83,7 +83,7 @@ if(action.type==='admin/deleteProduct/fulfilled'){
                     <td>{index + 1}</td>
                     <td>
                       <img
-                        src={product.img[0].url}
+                        src={product.img?.[0]?.url || product.image?.[0]?.url}
                         alt={product.name}
                         className="admin-product-image"
                       />

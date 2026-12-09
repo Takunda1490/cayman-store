@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import '../AdminStyles/Dashboard.css'
-import {   AddBox, AttachMoney, CheckCircle, Dashboard as DashboardIcon, Error, Instagram, Inventory, LinkedIn, ShoppingCart, Star, YouTube} from '@mui/icons-material'
+import {   AddBox, AttachMoney, CheckCircle, Dashboard as DashboardIcon, Error, Instagram, Inventory, LinkedIn, People, ShoppingCart, Star, YouTube} from '@mui/icons-material'
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import PageTitle from '../components/PageTitle';
@@ -24,7 +24,7 @@ const totalReviews = products.reduce((acc,product)=>acc+(product.reviews.length|
 
   return (
     <>
-      <PageTitle title={`${product.name} - Details`} />
+      <PageTitle title="Admin Dashboard" />
       <Navbar />
       <div className="dashboard-container">
         <div className="sidebar">

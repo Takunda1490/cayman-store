@@ -16,21 +16,21 @@ function Shipping() {
   const navigate = useNavigate()
   const [address, setAddress] = useState(shippingInfo.address || "");
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "");
-  const [phoneNumber, setPhoneNumber] = useState(shippingInfo.phoneNumber || "");
+  const [phoneNo, setPhoneNo] = useState(shippingInfo.phoneNo || "");
   const [country, setCountry] = useState(shippingInfo.country || "");
   const [state, setState] = useState(shippingInfo.state || "");
   const [city, setCity] = useState(shippingInfo.city || "");
 
   const shippingInfoSubmit = (e) => {
     e.preventDefault();
-    if(phoneNumber.length!==10){
+    if(phoneNo.length!==10){
         toast.error('Invalid Phone Number! Phone number should be 10 digits',{
             position:'top-center',
             autoClose:3000
         }) 
         return
     }
-    dispatch(saveShippingInfo({address,pinCode,phoneNumber,country,state,city}))
+    dispatch(saveShippingInfo({address,pinCode,phoneNo,country,state,city}))
     navigate('/order/confirm')
     
   };
@@ -67,14 +67,14 @@ function Shipping() {
               />
             </div>
             <div className="shipping-form-group">
-              <label htmlFor="phoneNumber">Phone Number</label>
+              <label htmlFor="phoneNo">Phone Number</label>
               <input
                 type="tel"
-                id="phoneNumber"
-                name="phoneNumber"
+                id="phoneNo"
+                name="phoneNo"
                 placeholder="Enter your Phone Number..."
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
+                value={phoneNo}
+                onChange={(e) => setPhoneNo(e.target.value)}
               />
             </div>
           </div>

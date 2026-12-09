@@ -21,7 +21,7 @@ export const fetchAdminProducts = createAsyncThunk(
 // Create product
 export const createProduct = createAsyncThunk(
   "admin/createProduct",
-  async (productData_, { rejectWithValue }) => {
+  async (productData, { rejectWithValue }) => {
     try {
       const config = {
         headers: {

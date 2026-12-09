@@ -19,7 +19,7 @@ export const imagekitInstance = new ImageKit({
 // handle uncaught exception errors
 process.on('uncaughtException', (err)=>{
     console.log(`Error: ${err.message}`);
-    console.log(`Server is shutting doen due to uncaught exception`);
+    console.log(`Server is shutting down due to uncaught exception`);
     process.exit(1);
 })
 
@@ -36,7 +36,6 @@ const server = app.listen(port, ()=>{
     console.log(`Server is running on port ${port}`);
 
 })
-console.log();
 
 // handle unhandled promise errors
 process.on('unhandledRejection', (err)=>{

@@ -5,9 +5,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { logout, removeErrors, removeSuccess } from "../features/user/userSlice";
 
-function UserDashboard(user) {
+function UserDashboard() {
   const dispatch = useDispatch();
-  const {cartItems} = useSelector(state=>state.cart)
+  const { user } = useSelector((state) => state.user);
+  const { cartItems } = useSelector((state) => state.cart);
   const navigate = useNavigate();
   const[menuVisible,setMenuVisible]=useState(false)
 

@@ -105,7 +105,7 @@ function OrdersList() {
                           </Link>
                           <button
                             className="action-icon delete-icon"
-                            onClick={handleDelete(order._id)}
+                            onClick={() => handleDelete(order._id)}
                           >
                             <Delete />
                           </button>

@@ -4,9 +4,9 @@ import { paynowInstance } from "../../server.js";
 // process payment for orders
 export const processPayment = handleAsyncError(async (req, res) => {
   const reference = `ORDER_${Date.now()}_${req.user._id}`;
-  const amount = Number(req.body.amount * 100);
+  const amount = Number(req.body.amount);
 
-  const payment = paynowInstance.createPayment(reference, req.user.email);
+  const payment = paynowInstance.createPayment(reference, process.env.PAYNOW_EMAIL || req.user.email);
   payment.add("Order Payment", amount, 1);
 
   const response = await paynowInstance.send(payment);

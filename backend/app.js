@@ -4,7 +4,7 @@ import product from './features/products/productRoutes.js';
 import user from './features/users/userRoutes.js'
 import order from "./features/orders/orderRoutes.js";
 import payment from "./features/payments/paymentRoutes.js";
-import errorHandleMiddleware from './shared/middleware/error.js'; 
+import errorHandleMiddleware from './shared/middleware/error.js';
 import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
 import dotenv from 'dotenv'

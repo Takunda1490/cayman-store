@@ -33,7 +33,7 @@ function paymentSuccess() {
             state: shippingInfo.state,
             country: shippingInfo.country,
             pinCode: shippingInfo.pinCode,
-            phoneNumber: shippingInfo.phoneNumber,
+            phoneNo: shippingInfo.phoneNo,
           },
           orderItems: cartItems.map((item) => ({
             name: item.name,

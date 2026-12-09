@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import PageTitle from "../components/PageTitle";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { resetPassword, updatePassword } from "../features/user/userSlice";
 import { toast } from "react-toastify";
 import { removeErrors, removeSuccess } from "../features/user/userSlice";
@@ -19,7 +19,7 @@ function ResetPassword() {
   const { token } = useParams();
 
   const resetPasswordSubmit = (e) => {
-    e.preventDefault;
+    e.preventDefault();
     const data = {
       password,
       confirmPassword,
@@ -70,6 +70,7 @@ function ResetPassword() {
             </div>
             <button className="authBtn">Reset Password</button>
           </form>
+      <p className="form-links"><Link to="/">Back to Home</Link></p>
         </div>
       </div>
     </>

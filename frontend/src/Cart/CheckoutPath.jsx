@@ -22,8 +22,8 @@ function CheckoutPath({activePath}) {
         <div 
         className="checkoutPath-step" 
         key={index} 
-        active={activePath===index?'true':false} 
-        completed={activePath>=index?'true':'false'}
+        active={activePath === index ? "true" : undefined}
+        completed={activePath >= index ? "true" : undefined}
         >
         <p className="checkoutPath-icon">
           {item.icon}

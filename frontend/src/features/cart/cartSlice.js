@@ -4,7 +4,7 @@ import axios from "axios";
 //Add items to cart
 export const addItemsToCart = createAsyncThunk(
   "user/addItemsToCart",
-  async (id, quantity, { rejectWithValue }) => {
+  async ({ id, quantity }, { rejectWithValue }) => {
     try {
       const { data } = await axios.get(`/api/v1/product/${id}`);
       return {
@@ -44,7 +44,7 @@ const cartSlice = createSlice({
       state.cartItems = state.cartItems.filter(
         (item) => item.product !== action.payload,
       );
-      localStorage.setItems("cartItems", JSON.stringify(state.cartItems));
+      localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
       state.removingId = null;
     },
     saveShippingInfo: (state, action) => {

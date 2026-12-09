@@ -13,7 +13,7 @@ import {
 function Login() {
   const [loginEmail, setLoginEmail] = useState("");
     const [loginPassword, setLoginPassword] = useState("");
-    const {error,loading,success,isAuthenticated} = useSelector(state=>state.user)
+    const {error,loading,success,isAuthenticated,user} = useSelector(state=>state.user)
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const location = useLocation()
@@ -35,11 +35,15 @@ function Login() {
         }
       }, [dispatch, error]);
     
-      useEffect(() => {
+useEffect(() => {
         if (isAuthenticated) {
-          navigate(redirect)
+          if (user?.role === "admin") {
+            navigate("/admin/dashboard");
+          } else {
+            navigate(redirect);
+          }
         }
-      }, [isAuthenticated]);
+      }, [isAuthenticated, user]);
 
       useEffect(() => {
         if (success) {
@@ -91,6 +95,7 @@ function Login() {
             Don't have an account?<Link to="/register">Sign Up Here</Link>
           </p>
         </form>
+      <p className="form-links"><Link to="/">Back to Home</Link></p>
       </div>
     </div>
   );

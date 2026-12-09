@@ -7,23 +7,27 @@ import { imagekitInstance } from "../../server.js";
 // Creating Products
 export const createProducts = handleAsyncError(async (req, res, next) => {
   let image = [];
-  if (typeof req.body.image === "string") {
-    image.push(req.body.image);
-  } else {
-    image = req.body.image;
+  if (req.body.image) {
+    if (typeof req.body.image === "string") {
+      image.push(req.body.image);
+    } else {
+      image = req.body.image;
+    }
   }
 
   const imageLinks = [];
-  for (let i = 0; i < image.length; i++) {
-    const result = await imagekitInstance.files.upload({
-      file: image[i],
-      fileName: `product_${Date.now()}_${i}`,
-      folder: "products",
-    });
-    imageLinks.push({
-      public_id: result.file_id,
-      url: result.url
-    });
+  if (image && image.length) {
+    for (let i = 0; i < image.length; i++) {
+      const result = await imagekitInstance.files.upload({
+        file: image[i],
+        fileName: `product_${Date.now()}_${i}`,
+        folder: "products",
+      });
+      imageLinks.push({
+        public_id: result.file_id,
+        url: result.url,
+      });
+    }
   }
 
   req.body.image = imageLinks;
@@ -45,8 +49,8 @@ export const getAllProducts = handleAsyncError(async (req, res, next) => {
     .filter();
 
   // getting filtered query before pagination
-const filteredQuery = apiFeatures.query.clone();
-const productCount = await Product.countDocuments(filteredQuery.getFilter());
+  const filteredQuery = apiFeatures.query.clone();
+  const productCount = await Product.countDocuments(filteredQuery.getFilter());
 
   //calculate total pages based on filtered count
   const totalPages = Math.ceil(productCount / resultPerPage);
@@ -82,16 +86,22 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
     return next(new HandleError("Product Not Found", 404));
   }
 
-  let images=[]
-  if(typeof req.body.image==='string'){
-    images.push(req.body.image);
-  } else if (Array.isArray(req.body.image)) {
-    images = req.body.image;
+  let images = [];
+  if (req.body.image) {
+    if (typeof req.body.image === "string") {
+      images.push(req.body.image);
+    } else if (Array.isArray(req.body.image)) {
+      images = req.body.image;
+    }
   }
-  
-  if(images.length>0){
-    for(let i=0;i<product.image.length;i++){
-      await imagekitInstance.files.delete(product.image[i].public_id)
+
+  if (images.length > 0) {
+    for (let i = 0; i < product.image.length; i++) {
+      try {
+        await imagekitInstance.files.delete(product.image[i].public_id);
+      } catch (e) {
+        // ignore
+      }
     }
 
     // Upload new images
@@ -104,18 +114,16 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
       });
       imageLinks.push({
         public_id: result.file_id,
-        url: result.url
+        url: result.url,
       });
     }
-    req.body.image = imageLinks
+    req.body.image = imageLinks;
   }
-  
-  
+
   product = await Product.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
     runValidators: true,
   });
-  
 
   res.status(200).json({
     success: true,
@@ -124,13 +132,28 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
 });
 
 export const deleteProduct = handleAsyncError(async (req, res, next) => {
-  const product = await Product.findByIdAndDelete(req.params.id);
+  const product = await Product.findById(req.params.id);
   if (!product) {
     return next(new HandleError("Product Not Found", 404));
   }
 
-  for(let i=0;i<product.image.length;i++){
-    await imagekitInstance.files.delete(product.image[i].public_id)
+  // Prevent deleting products that are part of existing orders
+  const Order = (await import("../orders/orderModel.js")).default;
+  const inOrder = await Order.findOne({ "orderItems.product": req.params.id });
+  if (inOrder) {
+    return next(
+      new HandleError("Cannot delete a product that is part of an existing order", 400),
+    );
+  }
+
+  await Product.findByIdAndDelete(req.params.id);
+
+  for (let i = 0; i < product.image.length; i++) {
+    try {
+      await imagekitInstance.files.delete(product.image[i].public_id);
+    } catch (e) {
+      // ignore image deletion errors
+    }
   }
 
   res.status(200).json({
@@ -206,7 +229,7 @@ export const getProductReviews = handleAsyncError(async (req, res, next) => {
 
   res.status(200).json({
     success: true,
-    reviews: product.reviews
+    reviews: product.reviews,
   });
 });
 

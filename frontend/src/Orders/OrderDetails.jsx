@@ -39,10 +39,7 @@ function OrderDetails() {
     const paymentStatus = paymentInfo?.status==='succeded'?'Paid':'Not Paid'
     const finalOrderStatus = paymentStatus==='Not Paid'?'Cancelled':orderStatus
     const orderStatusClass = finalOrderStatus==='Delivered'?'status-tag delivered':`status-tag ${finalOrderStatus.toLowerCase()}`
-        const paymentStatusClass =
-          paymentStatus === `pay-tag ${paymentStatus==='Paid'
-            ? `paid`
-            : `not-paid`}`;
+const paymentStatusClass = `pay-tag ${paymentStatus === "Paid" ? "paid" : "not-paid"}`;
 
 
   return (

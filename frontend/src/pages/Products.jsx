@@ -25,7 +25,8 @@ function Products() {
   const pageFromURL = parseInt(searchParams.get("page"), 10) || 1;
   const [currentPage, setCurrentPage] = useState(pageFromURL);
   const navigate = useNavigate();
-  const categories = ["laptops", "mobile", "tv", "fruit"];
+  const staticCategories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books", "laptops", "tv", "fruit"];
+  const categories = [...new Set([...staticCategories, ...products.map((p) => p.category).filter(Boolean)])];
 
   useEffect(() => {
     dispatch(getProduct({ keyword, page: currentPage, category }));
@@ -90,9 +91,9 @@ function Products() {
             <div className="products-section">
               {products.length > 0 ? (
                 <div className="products-product-container">
-                  {products.map((product) => {
-                    <Product key={product._id} product={product} />;
-                  })}
+                  {products.map((product) => (
+                    <Product key={product._id} product={product} />
+                  ))}
                 </div>
               ) : (
                 <NoProducts keyword={keyword} />

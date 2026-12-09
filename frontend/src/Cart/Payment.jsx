@@ -7,7 +7,7 @@ import CheckoutPath from "./CheckoutPath";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
+import { toast } from "react-toastify";
 
 function Payment() {
   const orderItem = JSON.parse(sessionStorage.getItem("orderItem"));
@@ -34,7 +34,7 @@ function Payment() {
         toast.error("No redirect URL returned", { position: "top-center", autoClose: 3000 });
       }
     } catch (error) {
-      toast.error(error.message || "Payment failed", { position: "top-center", autoClose: 3000 });
+      toast.error(error.response?.data?.message || error.message || "Payment failed", { position: "top-center", autoClose: 3000 });
     }
   };
 

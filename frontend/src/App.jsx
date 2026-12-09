@@ -3,6 +3,8 @@ import Home from "./pages/Home";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ProductDetails from "./pages/ProductDetails";
 import Products from "./pages/Products";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
 import Register from "./User/Register";
 import Login from "./User/Login";
 import UserDashboard from "./User/UserDashboard";
@@ -45,6 +47,8 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:keyword" element={<Products />} />
@@ -138,7 +142,7 @@ function App() {
           }
         />
       </Routes>
-      {isAuthenticated && <UserDashboard user={user} />}
+      {isAuthenticated && <UserDashboard />}
     </Router>
   );
 }

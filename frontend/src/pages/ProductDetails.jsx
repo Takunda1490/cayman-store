@@ -25,7 +25,7 @@ function ProductDetails() {
     const [selectedImage, setSelectedImage] = useState("");
 
   const handleRatingChange = (newRating) => {
-    setRating(newRating);
+    setUserRating(newRating);
   };
 
   const { loading, error, product,reviewSuccess, reviewLoading } = useSelector((state) => state.product);
@@ -238,7 +238,7 @@ function ProductDetails() {
               <Rating
                 value={0}
                 disabled={false}
-                onRatingChane={handleRatingChange}
+                onRatingChange={handleRatingChange}
               />
               <textarea
                 placeholder="Write your review here..."

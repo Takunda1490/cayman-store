@@ -151,7 +151,7 @@ export const resetPassword = createAsyncThunk(
         },
       };
       const { data } = await axios.post(
-        `/api/v1/password/reset/${token}`,
+        `/api/v1/reset/${token}`,
         userData,
         config,
       );

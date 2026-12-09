@@ -124,6 +124,7 @@ function Register() {
             Already have an account?<Link to="/login">Sign In Here</Link>
           </p>
         </form>
+      <p className="form-links"><Link to="/">Back to Home</Link></p>
       </div>
     </div>
   );

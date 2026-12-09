@@ -23,7 +23,7 @@ function CreateProduct() {
   const [image, setImage] = useState([]);
   const [imagePreview, setImagePreview] = useState([]);
 
-  const categories = [];
+  const categories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books"];
   const createProductSubmit = (e) => {
     e.preventDefault();
     const myForm = new FormData();
@@ -156,7 +156,7 @@ function CreateProduct() {
               <div className="image-preview-container">
                 {imagePreview.map((image, index) => (
                   <img
-                    src={img}
+                    src={image}
                     alt="Product Preview"
                     key={index}
                     className="image-preview"

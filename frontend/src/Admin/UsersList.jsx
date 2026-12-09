@@ -38,9 +38,9 @@ if(confirm){
         dispatch(removeErrors());
       }
       if(message){
-        toast.message(message, { position: "top-center", autoClose: 3000 });
+        toast.success(message, { position: "top-center", autoClose: 3000 });
         dispatch(clearMesssage());
-        navigate('admin/dashboard')
+        navigate("/admin/dashboard");
       }
     }, [dispatch, error,message]);
 
@@ -68,7 +68,7 @@ if(confirm){
                 </thead>
                 <tbody>
                   {users.map((user, index) => (
-                    <tr key={user.id}>
+                    <tr key={user._id}>
                       <td>{index + 1}</td>
                       <td>{user.name}</td>
                       <td>{user.email}</td>
@@ -76,7 +76,7 @@ if(confirm){
                       <td>{new Date(user.createdAt).toLocaleDateString()}</td>
                       <td>
                         <Link
-                          to={`/admin/users/${user._id}`}
+                          to={`/admin/user/${user._id}`}
                           className="action-icon edit-icon"
                         >
                           <Edit />
