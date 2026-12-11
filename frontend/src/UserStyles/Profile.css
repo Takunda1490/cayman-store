@@ -40,8 +40,8 @@
   .profile-image a {
     display: inline-block;
     padding: 0.75rem 2rem;
-    background-color: var(--border-color);
-    color: white;
+    background-color: var(--primary-light);
+    color: var(--text-primary);
     border-radius: 30px;
     text-decoration: none;
     font-weight: 500;
@@ -102,8 +102,8 @@
   
   .profile-buttons a {
     padding: 0.875rem 2rem;
-    background-color: var(--border-color);
-    color: white;
+    background-color: var(--primary-light);
+    color: var(--text-primary);
     text-decoration: none;
     border-radius: 10px;
     transition: all 0.3s ease;
@@ -152,3 +152,26 @@
       text-align: center;
     }
   }
+/* Top clearance for fixed navbar */
+.profile-container {
+  margin-top: calc(4rem + 1rem);
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    margin-top: calc(4rem + 0.5rem);
+    padding: 1rem;
+  }
+  .profile-image img {
+    max-width: 100%;
+    height: auto;
+  }
+  .profile-details {
+    width: 100%;
+  }
+  .profile-detail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

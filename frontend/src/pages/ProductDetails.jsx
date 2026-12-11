@@ -184,7 +184,7 @@ function ProductDetails() {
               <Rating value={product.ratings} disabled={true} />
               <span className="productCardSpan">
                 ({product.numOfReviews}
-                {product.numOfReviews === 1 ? "Review" : "Reviews"})
+                {product.numOfReviews === 1 ? " Review" : " Reviews"})
               </span>
             </div>
 
@@ -209,7 +209,7 @@ function ProductDetails() {
 
                   <input
                     type="text"
-                    value={1}
+                    value={quantity}
                     className="quantity-value"
                     name=""
                     id=""
@@ -217,7 +217,7 @@ function ProductDetails() {
                   />
                   <button
                     className="quantity-button"
-                    onClick={decreaseQuantity}
+                    onClick={increaseQuantity}
                   >
                     +
                   </button>

@@ -3,12 +3,13 @@ import "../CartStyles/Shipping.css";
 import PageTitle from "../components/PageTitle";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CheckoutPath from "./CheckoutPath";
 import { useDispatch, useSelector } from "react-redux";
 import { Country, State, City } from "country-state-city";
 import { toast } from "react-toastify";
 import { saveShippingInfo } from "../features/cart/cartSlice";
+import CheckoutPath from "./CheckoutPath";
 import { useNavigate } from "react-router-dom";
+
 
 function Shipping() {
   const { shippingInfo } = useSelector((state) => state.cart);
@@ -39,7 +40,6 @@ function Shipping() {
     <>
       <PageTitle title="Shipping Info" />
       <Navbar />
-      <CheckoutPath activePath={0} />
       <div className="shipping-form-container">
         <h1 className="shipping-form-header">Shipping Details</h1>
         <form className="shipping-form" onSubmit={shippingInfoSubmit}>
@@ -143,6 +143,8 @@ function Shipping() {
               </div>
             )}
           </div>
+          <CheckoutPath activePath={0} />
+
           <button className="shipping-submit-btn">Continue</button>
         </form>
       </div>

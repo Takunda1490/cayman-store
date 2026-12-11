@@ -76,7 +76,7 @@
   .authBtn {
     width: 100%;
     background: var(--primary-main);
-    color: var(--text-primary);
+    color: #ffffff;
     border: none;
     padding: 14px;
     border-radius: 5px;
@@ -87,17 +87,21 @@
   
   button:hover {
     background:var(--primary-dark);
-    color:var(--text-primary);
+    color: #ffffff;
   }
  .form-links{
     text-align: center;
     font-size: 14px;
-    color: #555;
-    margin-top:10px;
+    color: var(--text-primary, #111827);
+    margin-top: 0.75rem;
+  }
+  .form-links a {
+    color: var(--primary-main, #2563eb);
+    font-weight: 600;
+    margin-left: 0.4rem;
   }
   
   .form-links a {
-    color:var(--border-color);
     margin-left: 10px;
     
   }
@@ -118,6 +122,7 @@
     height: 80vh; 
     min-height: 100vh;
     width: 100%;
+    padding-top: calc(4rem + 1rem);
   }
   .update-container{
     display: flex;
@@ -125,7 +130,7 @@
     align-items: center;
     height: 60vh; 
     width: 100%;
-    margin-top:70px;
+    margin-top: calc(4rem + 1rem);
   }
   .forgot-container{
     display: flex;
@@ -161,7 +166,7 @@
       font-size: 14px;
     }
     .update-container{
-      margin-top:60px;
+      margin-top: calc(4rem + 0.5rem);
     }
   }
   

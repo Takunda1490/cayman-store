@@ -139,7 +139,8 @@ useEffect(() => {
               </button>
             </div>
           </div>
-          <Footer />
+          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
+      <Footer />
         </>
       )}
     </>

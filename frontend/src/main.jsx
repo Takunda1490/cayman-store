@@ -8,11 +8,15 @@ import { ToastContainer } from "react-toastify";
 import axios from "axios";
 axios.defaults.withCredentials = true;
 
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
-      <App />
-      <ToastContainer/>
+      <ErrorBoundary>
+        <App />
+        <ToastContainer />
+      </ErrorBoundary>
     </Provider>
   </StrictMode>,
 );

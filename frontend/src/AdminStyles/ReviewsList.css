@@ -1,7 +1,7 @@
 
 .reviews-list-container {
     max-width: 1200px;
-    margin: 40px auto;
+    margin: 90px auto;
     padding: 20px;
     background-color: white;
     border-radius: 10px;
@@ -97,3 +97,32 @@
       padding: 10px;
     }
   }
+@media (max-width: 768px) {
+  .reviews-list-container {
+    padding: 1rem;
+    margin-top: calc(4rem + 1rem);
+  }
+  .reviews-table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    font-size: 0.85rem;
+    table-layout: auto;
+  }
+  .product-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+  }
+  .action-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-table th,
+  .reviews-table td {
+    white-space: nowrap;
+  }
+}

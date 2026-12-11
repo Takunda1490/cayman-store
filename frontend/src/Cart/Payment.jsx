@@ -42,8 +42,8 @@ function Payment() {
     <>
       <PageTitle title="Payment Processing" />
       <Navbar />
-      <CheckoutPath activePath={2} />
       <div className="payment-container">
+        <CheckoutPath activePath={2} />
         <Link to="/order/confirm" className="payment-go-back">
           Go Back
         </Link>

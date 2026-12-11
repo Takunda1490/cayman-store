@@ -121,7 +121,7 @@ const productSlice = createSlice({
         state.error = null;
       })
       .addCase(createReview.fulfilled, (state, action) => {
-        state.reviewloading = false;
+        state.reviewLoading = false;
         state.reviewSuccess = true;
       })
       .addCase(createReview.rejected, (state, action) => {

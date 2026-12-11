@@ -3,7 +3,10 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height:100vh;
+    min-height: auto;
+    padding-top: calc(4rem + 1rem);
+    margin-top: calc(4rem + 1rem);
+    margin-bottom: calc(4rem + 1rem);
     width: 100%; 
   }
   .update-user-role-container {
@@ -14,7 +17,8 @@
     width: 100%;
     max-width: 500px; 
     margin: 0 auto; 
-    height: 350px;;
+    height: auto;
+    min-height: auto;
   }
   .update-user-role-form {
     display: flex;
@@ -53,3 +57,21 @@
     background-color: var(--bg-primary);
   }
   
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 1rem;
+    margin-top: calc(4rem + 1rem);
+  }
+  .update-user-role-container {
+    width: 100%;
+    max-width: 100%;
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .btn {
+    width: 100%;
+  }
+}

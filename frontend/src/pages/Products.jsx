@@ -23,8 +23,17 @@ function Products() {
   const category = searchParams.get("category");
 
   const pageFromURL = parseInt(searchParams.get("page"), 10) || 1;
-  const [currentPage, setCurrentPage] = useState(pageFromURL);
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(pageFromURL);
+  const [searchQuery, setSearchQuery] = useState(keyword || "");
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const newSearchParams = new URLSearchParams(location.search);
+    newSearchParams.delete("page");
+    if (searchQuery.trim()) newSearchParams.set("keyword", searchQuery.trim());
+    else newSearchParams.delete("keyword");
+    navigate(`?${newSearchParams.toString()}`);
+  };
   const staticCategories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books", "laptops", "tv", "fruit"];
   const categories = [...new Set([...staticCategories, ...products.map((p) => p.category).filter(Boolean)])];
 
@@ -72,23 +81,33 @@ function Products() {
           <Navbar />
           <div className="products-layout">
             <div className="filter-section">
-              <h3 className="filter-heading">CATEGORIES</h3>
-              {/* Render Categories */}
-              <ul>
-                {categories.map((category) => {
-                  return (
-                    <li
-                      key={category}
-                      onClick={() => handleCategoryClick(category)}
-                    >
-                      {" "}
-                      {category}
-                    </li>
-                  );
-                })}
-              </ul>
+              <details className="filter-details" open>
+                <summary className="filter-heading">CATEGORIES</summary>
+                <ul>
+                  {categories.map((category) => {
+                    return (
+                      <li
+                        key={category}
+                        onClick={() => handleCategoryClick(category)}
+                      >
+                        {" "}
+                        {category}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
             </div>
             <div className="products-section">
+              <form className="products-search" onSubmit={handleSearch}>
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button type="submit">Search</button>
+              </form>
               {products.length > 0 ? (
                 <div className="products-product-container">
                   {products.map((product) => (

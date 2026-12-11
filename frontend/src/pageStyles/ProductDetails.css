@@ -185,14 +185,30 @@
 
 
   @media (max-width: 768px) {
-  
-    .product-detail-container{
-        display: flex;
+    .product-details-container {
+      padding: 1rem;
+      padding-top: calc(4rem + 1rem);
+    }
+    .product-detail-container {
       flex-direction: column;
-      }
-  
+      align-items: stretch;
+      gap: 1.5rem;
+    }
+    .product-image-container,
+    .product-info {
+      width: 100%;
+      max-width: 100%;
+    }
     .product-image-container {
       position: static;
+    }
+    .product-thumbnails {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .thumbnail-image {
+      margin-left: 0;
     }
   }
   @media (max-width: 568px) {
@@ -206,3 +222,174 @@
   
   
   
+/* Modern product info styling */
+.product-info h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.product-description {
+  color: var(--text-secondary, #4b5563);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-main, #2563eb);
+  margin-bottom: 0.75rem;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.productCardSpan {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.9rem;
+}
+.stock-status .in-stock {
+  color: #16a34a;
+  font-weight: 600;
+}
+.stock-status .out-of-stock {
+  color: #dc2626;
+  font-weight: 600;
+}
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.quantity-label {
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+.quantity-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color, #d1d5db);
+  background: var(--bg-secondary, #f3f4f6);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--text-primary, #111827);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+.quantity-button:hover {
+  background: var(--primary-light, #dbeafe);
+}
+.quantity-value {
+  width: 50px;
+  height: 36px;
+  text-align: center;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #111827);
+}
+.add-to-cart-btn {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  background: var(--primary-main, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 1rem 0;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.add-to-cart-btn:hover:not(:disabled) {
+  background: var(--primary-dark, #2563eb);
+  transform: translateY(-1px);
+}
+.add-to-cart-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Review form */
+.review-form {
+  background: var(--bg-secondary, #f9fafb);
+  border: 1px solid var(--border-color, #e5e7eb);
+  padding: 1.25rem;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+.review-form h3 {
+  color: var(--text-light, #fff);
+  margin-bottom: 0.75rem;
+}
+.review-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #111827);
+  margin: 0.75rem 0;
+  resize: vertical;
+  font-family: inherit;
+}
+.review-input:focus {
+  outline: none;
+  border-color: var(--primary-main, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.submit-review-btn {
+  background: var(--primary-main, #3b82f6);
+  color: #fff;
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.submit-review-btn:hover:not(:disabled) {
+  background: var(--primary-dark, #2563eb);
+}
+.submit-review-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Reviews container */
+.reviews-container {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+.reviews-container h3 {
+  color: var(--text-primary, #111827);
+  margin-bottom: 1rem;
+}
+.review-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+.review-comment {
+  color: var(--text-primary, #374151);
+  line-height: 1.6;
+  margin: 0.5rem 0;
+}
+.review-name {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.85rem;
+}
+.no-reviews {
+  color: var(--text-secondary, #6b7280);
+  font-style: italic;
+}

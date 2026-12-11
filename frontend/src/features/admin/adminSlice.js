@@ -192,7 +192,7 @@ export const fetchProductReviews = createAsyncThunk(
   "admin/fetchProductReviews",
   async (productId, { rejectWithValue }) => {
     try {
-      const link = `/api/v1/admin/reviews?id=${productId}`;
+      const link = `/api/v1/admin/reviews?productId=${productId}`;
 
       const { data } = await axios.get(link);
       return data;

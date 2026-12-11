@@ -112,3 +112,33 @@
       height: 140px;
     }
   }
+@media (max-width: 768px) {
+  .update-product-wrapper {
+    padding: 1rem;
+    margin-top: calc(4rem + 1rem);
+  }
+  .update-product-form {
+    width: 100%;
+    max-width: 100%;
+  }
+  .update-product-input,
+  .update-product-textarea,
+  .update-product-select {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .update-product-preview-wrapper,
+  .update-product-old-images-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .update-product-preview-image,
+  .update-product-old-image {
+    max-width: 80px;
+    height: auto;
+  }
+  .update-product-submit-btn {
+    width: 100%;
+  }
+}

@@ -31,6 +31,7 @@ import UsersList from "./Admin/UsersList";
 import UpdateRole from "./Admin/UpdateRole";
 import OrdersList from "./Admin/OrdersList";
 import UpdateOrder from "./Admin/UpdateOrder";
+import ProductReviews from "./Admin/ProductReviews";
 import ReviewsList from "./Admin/ReviewsList";
 
 
@@ -139,6 +140,12 @@ function App() {
           path="/admin/reviews"
           element={
             <ProtectedRoute element={<ReviewsList />} adminOnly={true} />
+          }
+        />
+        <Route
+          path="/admin/reviews/:productId"
+          element={
+            <ProtectedRoute element={<ProductReviews />} adminOnly={true} />
           }
         />
       </Routes>

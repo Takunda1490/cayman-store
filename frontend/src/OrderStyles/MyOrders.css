@@ -36,7 +36,7 @@
   .orders-table th {
     background-color: var(--bg-secondary);
     font-weight: bold;
-    color: var(--text-primary);
+    color: var(--text-light);
   }
   
   .orders-table tbody tr:nth-child(even) {
@@ -70,3 +70,27 @@
       padding: 8px 10px;
     }
   }
+.my-orders-container h1 {
+  color: var(--primary-dark, #2563eb);
+}
+
+.orders-table th {
+  color: var(--primary-light, #2563eb);
+}
+
+@media (max-width: 768px) {
+  .my-orders-container {
+    margin: 4rem auto 0;
+    padding: 1rem;
+  }
+  .orders-table {
+    font-size: 0.85rem;
+  }
+  .orders-table th,
+  .orders-table td {
+    padding: 0.5rem 0.6rem;
+  }
+  .no-order-message {
+    font-size: 1.2rem;
+  }
+}

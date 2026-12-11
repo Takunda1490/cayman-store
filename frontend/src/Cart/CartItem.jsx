@@ -12,8 +12,8 @@ function CartItem({ item }) {
 
   const decreaseQuantity = () => {
     if (quantity <= 1) {
-      (toast.error("Quantity cannot be less than one!"),
-        dispatch(removeErrors()));
+      toast.error("Quantity cannot be less than one!");
+      dispatch(removeErrors());
       return;
     }
     setQuantity((qty) => qty - 1);
@@ -21,7 +21,8 @@ function CartItem({ item }) {
 
   const increaseQuantity = () => {
     if (item.stock <= quantity) {
-      (toast.error("Cannot exceed available stock!"), dispatch(removeErrors()));
+      toast.error("Cannot exceed available stock!");
+      dispatch(removeErrors());
       return;
     }
     setQuantity((qty) => qty + 1);
@@ -31,51 +32,44 @@ function CartItem({ item }) {
     if (loading) return;
     if (quantity !== item.quantity) {
       dispatch(addItemsToCart({ id: item.product, quantity }));
-      toast.success(
-        "Item updated in cart successfully",
-        { position: "top-center" },
-        { autoClose: 3000 },
-      );
+      toast.success("Item updated in cart successfully", { position: "top-center", autoClose: 3000 });
     }
   };
 
   useEffect(() => {
     if (error) {
-      toast.error(
-        error.message,
-        { position: "top-center" },
-        { autoClose: 3000,toastId:'cart-update' },
-      );
+      toast.error(error.message || error, { position: "top-center", autoClose: 3000 });
       dispatch(removeErrors());
     }
   }, [dispatch, error]);
 
   useEffect(() => {
     if (success) {
-      toast.success(message, { position: "top-center" }, { autoClose: 3000 });
+      toast.success(message, { position: "top-center", autoClose: 3000 });
       dispatch(removeMessage());
     }
   }, [dispatch, success, message]);
 
-  const handleRemove=()=>{
-    if(loading)return;
-    dispatch(removeItemFromCart(item.product))
-    toast.success("Item removed from cart successfully", { position: "top-center" }, { autoClose: 3000 });
-  }
+  const handleRemove = () => {
+    if (loading) return;
+    dispatch(removeItemFromCart(item.product));
+    toast.success("Item removed from cart successfully", { position: "top-center", autoClose: 3000 });
+  };
 
   return (
     <div className="cart-item">
       <div className="item-info">
         <img src={item.image} alt={item.name} className="item-image" />
-        <div className="item-details">Mobile</div>
-        <h3 className="item-name">{item.name}</h3>
-        <p className="item-price">
-          <strong>Price: </strong>${item.price.toFixed(2)}
-        </p>
-        <p className="item-quantity">
-          <strong>Quantity: </strong>
-          {item.quantity}
-        </p>
+        <div className="item-details">
+          <h3 className="item-name">{item.name}</h3>
+          <p className="item-price">
+            <strong>Price: </strong>${item.price.toFixed(2)}
+          </p>
+          <p className="item-quantity">
+            <strong>Quantity: </strong>
+            {item.quantity}
+          </p>
+        </div>
       </div>
 
       <div className="quantity-controls">
@@ -88,14 +82,21 @@ function CartItem({ item }) {
         </button>
         <input
           type="number"
+          min={1}
+          max={item.stock}
           value={quantity}
           className="quantity-input"
-          readOnly
-          min="1"
+          onChange={(e) => {
+            const v = parseInt(e.target.value, 10);
+            if (isNaN(v) || v < 1) setQuantity(1);
+            else if (v > item.stock) setQuantity(item.stock);
+            else setQuantity(v);
+          }}
         />
         <button
           className="quantity-button increase-button"
           onClick={increaseQuantity}
+          disabled={loading}
         >
           +
         </button>

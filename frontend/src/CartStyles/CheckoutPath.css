@@ -1,54 +1,118 @@
 .checkoutPath {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    padding: 6rem;
-    border-bottom: 1px solid #e5e7eb;
-  }
-  
-  .checkoutPath-step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: #9ca3af;
-    position: relative;
-    flex: 1;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  flex-wrap: wrap;
+  background: var(--bg-secondary, #f9fafb);
+}
 
-  .checkoutPath-step[completed="true"] {
-    color: #10b981;
+.checkoutPath-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted, #9ca3af);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+  flex: 1;
+  min-width: 90px;
+  max-width: 160px;
+  position: relative;
+}
+
+.checkoutPath-step:disabled {
+  cursor: default;
+}
+
+.checkoutPath-step.active {
+  color: var(--primary-main, #2563eb);
+  font-weight: 600;
+}
+
+.checkoutPath-step.completed {
+  color: #10b981;
+}
+
+.checkoutPath-step.completed:hover,
+.checkoutPath-step.active:hover {
+  background: var(--bg-card, #fff);
+}
+
+.checkoutPath-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card, #f3f4f6);
+  border: 2px solid var(--border-color, #e5e7eb);
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.checkoutPath-step.active .checkoutPath-icon {
+  background: var(--primary-main, #2563eb);
+  border-color: var(--primary-main, #2563eb);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.08); }
+}
+
+.checkoutPath-step.completed .checkoutPath-icon {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.checkoutPath-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.checkoutPath-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--primary-main, #3b82f6);
+  flex-shrink: 0;
+}
+.checkoutPath-arrow.completed {
+  color: #10b981;
+}
+.checkoutPath-arrow svg {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .checkoutPath {
+    gap: 0.5rem;
   }
-  
-  .checkoutPath-icon {
-    background: #f3f4f6;
-    padding: 0.75rem;
-    border-radius: 50%;
+  .checkoutPath-step {
+    min-width: 70px;
   }
-  
-  .checkoutPath-step[active="true"] .checkoutPath-icon {
-    background: #dbeafe;
-  }
-  
-  .checkoutPath-step[completed="true"] .checkoutPath-icon {
-    background: #d1fae5;
-  }
-  
   .checkoutPath-label {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 0.7rem;
   }
-  
-  .checkoutPath-step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 1.5rem;
-    left: 60%;
-    width: 100%;
-    height: 2px;
-    background: #e5e7eb;
-  }
-  
-  .checkoutPath-step[completed="true"]::after {
-    background: #10b981;
-  }
+}
+EOF
+echo done
+.checkoutPath-outer {
+  max-width: 900px;
+  margin: calc(4rem + 1rem) auto 1rem;
+  padding: 1rem;
+  border: 2px solid var(--primary-main, #3b82f6);
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.35), 0 0 24px rgba(59, 130, 246, 0.15);
+  background: var(--bg-card, #fff);
+}

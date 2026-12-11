@@ -1,5 +1,6 @@
 .payment-container {
-    height: 40vh;
+    margin-top: calc(4rem + 2rem);
+    height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -42,7 +43,8 @@
   }
   
   .payment-btn:hover {
-    background-color: var(--bg-primary);
+    background-color: var(--primary-main);
+    color: var(--text-light);
   }
   
 
@@ -53,3 +55,16 @@
     }
   }
   
+@media (max-width: 768px) {
+  .payment-container {
+    height: 60vh;
+    height: 60dvh;
+    padding: 1rem;
+    margin-top: calc(4rem + 2rem);
+  }
+  .payment-go-back,
+  .payment-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}

@@ -4,8 +4,8 @@ import PageTitle from '../components/PageTitle'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { useSelector } from 'react-redux'
-import CheckoutPath from './CheckoutPath'
 import { useNavigate } from 'react-router-dom'
+import CheckoutPath from "./CheckoutPath";
 
 function OrderConfirm() {
     const {shippingInfo,cartItems} = useSelector(state=>state.cart)
@@ -34,11 +34,10 @@ function OrderConfirm() {
     <>
       <PageTitle title="Order Confirm" />
       <Navbar />
-      <CheckoutPath activePath={1} />
       <div className="confirm-container">
         <h1 className="confirm-header">Order Confirmation</h1>
         <div className="confirm-table-container">
-          <table className="conform-table">
+          <table className="confirm-table">
             <caption>Shipping Details</caption>
             <thead>
               <tr>
@@ -109,6 +108,7 @@ function OrderConfirm() {
               </tr>
             </tbody>
           </table>
+          <CheckoutPath activePath={1} />
         </div>
         <button className="proceed-button" onClick={proceedToPayment}>
           Proceed To Payment

@@ -85,13 +85,13 @@ useEffect(() => {
           <PageTitle title="Payment Status" />
           <Navbar />
           <div className="payment-success-container">
-            <div className="success-contect">
+            <div className="success-content">
               <div className="success-icon">
                 <div className="checkmark"></div>
               </div>
               <h1>Order Confirmed</h1>
-              <p>
-                Your Payment was successful. Reference ID <strong></strong>
+              <p className="success-ref">
+                Your Payment was successful. Reference ID: <strong>{reference}</strong>
               </p>
               <Link className="explore-btn" to="/orders/user">
                 View Orders

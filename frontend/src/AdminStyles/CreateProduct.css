@@ -90,3 +90,11 @@
     gap: 10px;
   }
 }
+
+@media (max-width: 768px) {
+  .create-product-form select,
+  .create-product-select {
+    width: 100%;
+    font-size: 1rem;
+  }
+}

@@ -1,7 +1,7 @@
 import React from 'react'
 import '../componentStyles/NoProducts.css'
 
-function NoProducts(keyword) {
+function NoProducts({ keyword }) {
   return (
     <div className="no-products-content">
       <div className="no-products-icon">⚠️</div>

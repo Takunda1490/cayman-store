@@ -65,7 +65,6 @@ const cartSlice = createSlice({
       })
       .addCase(addItemsToCart.fulfilled, (state, action) => {
         const item = action.payload;
-        state.cartItems.push(item);
         const existingItem = state.cartItems.find(
           (i) => i.product === item.product,
         );

@@ -119,12 +119,16 @@ function Register() {
             />
             <img src={avatarPreview} alt="Avatar Preview" className="avatar" />
           </div>
-          <button className="authBtn">{loading ? 'Signing up' : 'Sign Up'}</button>
+          <button className="authBtn">
+            {loading ? "Signing up" : "Sign Up"}
+          </button>
           <p className="form-links">
             Already have an account?<Link to="/login">Sign In Here</Link>
           </p>
+          <p className="form-links">
+            Return to Home Page<Link to="/">Back to Home</Link>
+          </p>
         </form>
-      <p className="form-links"><Link to="/">Back to Home</Link></p>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { deleteProduct, fetchAdminProducts, removeErrors, removeSuccess } from '../features/admin/adminSlice'
 import { toast } from 'react-toastify'
 import Loader from '../components/Loader'
-'../AdminStyles/ProductsList.css'
+import '../AdminStyles/ProductsList.css'
 
 function ProductsList() {
     const {products,loading,error,deleting} = useSelector(state =>state.admin)
@@ -63,7 +63,8 @@ if(action.type==='admin/deleteProduct/fulfilled'){
           <PageTitle title="All Products" />
           <div className="product-list-container">
             <h1 className="product-list-title">All Products</h1>
-            <table className="product-table">
+            <div className="product-table-wrapper">
+              <table className="product-table">
               <thead>
                 <tr>
                   <th>SI No</th>
@@ -113,9 +114,11 @@ if(action.type==='admin/deleteProduct/fulfilled'){
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
-          <Footer />
+          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
+      <Footer />
         </>
       )}
     </>

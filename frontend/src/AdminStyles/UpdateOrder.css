@@ -121,3 +121,54 @@
     width: 100%;
   }
 }
+
+@media (max-width: 768px) {
+  .order-container {
+    padding: 1rem;
+    margin-top: calc(4rem + 1rem);
+  }
+  .order-table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+  .status-select,
+  .update-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .order-status h2 {
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-items {
+    width: 100%;
+  }
+  .order-table {
+    width: 100%;
+  }
+  .order-items h2 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-table thead,
+  .order-table tbody {
+    display: table;
+    width: 100%;
+  }
+  .order-table tr {
+    width: 100%;
+  }
+}

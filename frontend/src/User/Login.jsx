@@ -94,8 +94,10 @@ useEffect(() => {
           <p className="form-links">
             Don't have an account?<Link to="/register">Sign Up Here</Link>
           </p>
+          <p className="form-links">
+            Return to Home Page<Link to="/">Back to Home</Link>
+          </p>
         </form>
-      <p className="form-links"><Link to="/">Back to Home</Link></p>
       </div>
     </div>
   );

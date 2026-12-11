@@ -1,6 +1,6 @@
 .shipping-form-container {
     max-width: 1000px;
-    margin: 40px auto;
+    margin: calc(4rem + 1rem) auto 40px;
     padding: 0 20px;
    }
    
@@ -96,3 +96,23 @@
     background: var(--primary-dark);
     border-radius: 4px;
    }
+@media (max-width: 768px) {
+  .shipping-form-container {
+    padding: 1rem;
+    margin-top: calc(4rem + 1rem);
+  }
+  .shipping-form {
+    grid-template-columns: 1fr;
+  }
+  .shipping-section {
+    width: 100%;
+  }
+  .shipping-form-group input,
+  .shipping-form-group select {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .shipping-submit-btn {
+    width: 100%;
+  }
+}

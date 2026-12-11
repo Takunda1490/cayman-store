@@ -73,9 +73,12 @@ useEffect(() => {
           <Navbar />
           <PageTitle to="Update User Role" />
           <div className="page-wrapper">
-            <div className="update-user-role-container">
-              <h1>Update User Role</h1>
-              <form className="update-user-role-container" onSubmit={handleSubmit}>
+            
+              <form
+                className="update-user-role-container"
+                onSubmit={handleSubmit}
+              >
+                <h1>Update User Role</h1>
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
                   <input
@@ -98,7 +101,13 @@ useEffect(() => {
                 </div>
                 <div className="form-group">
                   <label htmlFor="role">Role</label>
-                  <select name="role" value={role} id="role" onChange={handleChange} required>
+                  <select
+                    name="role"
+                    value={role}
+                    id="role"
+                    onChange={handleChange}
+                    required
+                  >
                     <option value="">Select Role</option>
                     <option value="admin">Admin</option>
                     <option value="user">User</option>
@@ -109,8 +118,8 @@ useEffect(() => {
                 </button>
               </form>
             </div>
-          </div>
-          <Footer />
+          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
+      <Footer />
         </>
       )}
     </>

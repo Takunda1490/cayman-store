@@ -1,0 +1,173 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: navbar.spec.js >> mobile: hamburger visible, links hidden until toggle
+- Location: e2e\navbar.spec.js:15:1
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation "Main navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - link "ShopEasy home" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - text: ShopEasy
+      - generic [ref=e7]:
+        - generic [ref=e9]:
+          - textbox "Search products..." [ref=e10]
+          - button "Search" [ref=e11] [cursor=pointer]
+        - link "Cart" [ref=e15] [cursor=pointer]:
+          - /url: /cart
+          - generic [ref=e18]: "0"
+        - link "Join" [ref=e19] [cursor=pointer]:
+          - /url: /register
+        - generic "Toggle menu" [ref=e22]:
+          - img [aria-hidden] [ref=e23] [cursor=pointer]
+  - region "Banner carousel" [ref=e25]:
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - img "Summer Collection" [ref=e29]
+        - generic [ref=e31]:
+          - heading "Summer Collection" [level=2] [ref=e32]
+          - paragraph [ref=e33]: Up to 40% off on selected styles
+          - link "Shop now" [ref=e34] [cursor=pointer]:
+            - /url: /products?category=summer
+            - text: Shop now
+            - generic [aria-hidden] [ref=e35]: →
+      - generic [ref=e36]:
+        - img "Tech Gadgets" [ref=e37]
+        - generic [ref=e39]:
+          - heading "Tech Gadgets" [level=2] [ref=e40]
+          - paragraph [ref=e41]: Latest electronics and accessories
+          - link "Shop now" [ref=e42] [cursor=pointer]:
+            - /url: /products?category=electronics
+            - text: Shop now
+            - generic [aria-hidden] [ref=e43]: →
+      - generic [ref=e44]:
+        - img "Home Essentials" [ref=e45]
+        - generic [ref=e47]:
+          - heading "Home Essentials" [level=2] [ref=e48]
+          - paragraph [ref=e49]: Everything for a modern living space
+          - link "Shop now" [ref=e50] [cursor=pointer]:
+            - /url: /products?category=home
+            - text: Shop now
+            - generic [aria-hidden] [ref=e51]: →
+      - generic [ref=e52]:
+        - img "Fashion Forward" [ref=e53]
+        - generic [ref=e55]:
+          - heading "Fashion Forward" [level=2] [ref=e56]
+          - paragraph [ref=e57]: New season apparel & footwear
+          - link "Shop now" [ref=e58] [cursor=pointer]:
+            - /url: /products?category=fashion
+            - text: Shop now
+            - generic [aria-hidden] [ref=e59]: →
+      - generic [ref=e60]:
+        - img "Audio Gear" [ref=e61]
+        - generic [ref=e63]:
+          - heading "Audio Gear" [level=2] [ref=e64]
+          - paragraph [ref=e65]: Headphones, speakers and more
+          - link "Shop now" [ref=e66] [cursor=pointer]:
+            - /url: /products?category=audio
+            - text: Shop now
+            - generic [aria-hidden] [ref=e67]: →
+    - generic "Slide navigation" [ref=e68]:
+      - button "Go to slide 1" [ref=e69] [cursor=pointer]
+      - button "Go to slide 2" [ref=e70] [cursor=pointer]
+      - button "Go to slide 3" [ref=e71] [cursor=pointer]
+      - button "Go to slide 4" [ref=e72] [cursor=pointer]
+      - button "Go to slide 5" [ref=e73] [cursor=pointer]
+  - generic [ref=e76]:
+    - generic [ref=e77]: Free Shipping
+    - heading "Orders over $50" [level=2] [ref=e78]
+    - paragraph [ref=e79]: Shop your favorites and enjoy free delivery on all orders over $50.
+    - link "Shop now" [ref=e80] [cursor=pointer]:
+      - /url: /products
+      - text: Shop now
+      - generic [aria-hidden] [ref=e81]: →
+  - generic [ref=e82]:
+    - generic [ref=e83]:
+      - heading "Trending Now" [level=2] [ref=e84]:
+        - text: Trending
+        - generic [ref=e85]: Now
+      - link "View all products" [ref=e86] [cursor=pointer]:
+        - /url: /products
+        - text: View all products
+        - generic [aria-hidden] [ref=e87]: →
+    - paragraph [ref=e89]: No products available.
+  - contentinfo "Footer" [ref=e90]:
+    - generic [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]: ShopEasy
+        - paragraph [ref=e96]: Premium products delivered to your doorstep with quality, convenience and reliability.
+        - generic [ref=e97]:
+          - generic [ref=e98]: Follow us
+          - generic [ref=e99]:
+            - link "GitHub" [ref=e100] [cursor=pointer]:
+              - /url: https://github.com/Takunda1490
+            - link "LinkedIn" [ref=e103] [cursor=pointer]:
+              - /url: https://linkedin.com
+            - link "YouTube" [ref=e106] [cursor=pointer]:
+              - /url: https://youtube.com
+            - link "Instagram" [ref=e109] [cursor=pointer]:
+              - /url: https://instagram.com
+      - generic [ref=e112]:
+        - heading "Quick Links" [level=3] [ref=e113]
+        - list [ref=e114]:
+          - listitem [ref=e115]:
+            - link "Home" [ref=e116] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e119]:
+            - link "Products" [ref=e120] [cursor=pointer]:
+              - /url: /products
+          - listitem [ref=e123]:
+            - link "About Us" [ref=e124] [cursor=pointer]:
+              - /url: /about-us
+          - listitem [ref=e127]:
+            - link "Contact Us" [ref=e128] [cursor=pointer]:
+              - /url: /contact-us
+          - listitem [ref=e131]:
+            - link "My Account" [ref=e132] [cursor=pointer]:
+              - /url: /profile
+          - listitem [ref=e135]:
+            - link "My Orders" [ref=e136] [cursor=pointer]:
+              - /url: /orders/user
+      - generic [ref=e139]:
+        - heading "Contact Us" [level=3] [ref=e140]
+        - list [ref=e141]:
+          - listitem [ref=e142]:
+            - generic [ref=e145]: 124 Commerce Street, Harare, Zimbabwe
+          - listitem [ref=e146]:
+            - generic [ref=e149]: +263 77 123 4567
+          - listitem [ref=e150]:
+            - generic [ref=e153]: support@shopeasy.example
+      - generic [ref=e154]:
+        - heading "Newsletter" [level=3] [ref=e155]
+        - paragraph [ref=e156]: Subscribe to get special offers, free giveaways and new product launches.
+        - generic [ref=e157]:
+          - textbox "Email address" [ref=e158]:
+            - /placeholder: Enter your email
+          - button "Subscribe" [ref=e159] [cursor=pointer]
+    - generic [ref=e164]:
+      - paragraph [ref=e165]: © 2026 ShopEasy. All Rights Reserved.
+      - generic [ref=e166]:
+        - link "About" [ref=e167] [cursor=pointer]:
+          - /url: /about-us
+        - link "Contact" [ref=e168] [cursor=pointer]:
+          - /url: /contact-us
+        - generic [ref=e169]: ·
+        - link "Privacy" [ref=e170] [cursor=pointer]:
+          - /url: /
+  - region "Notifications Alt+T"
+```
