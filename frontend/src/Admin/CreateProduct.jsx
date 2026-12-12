@@ -11,6 +11,7 @@ import {
   removeSuccess,
 } from "../features/admin/adminSlice";
 import { toast } from "react-toastify";
+import axios from "axios";
 
 function CreateProduct() {
   const { success, loading, error } = useSelector((state) => state.admin);
@@ -18,19 +19,28 @@ function CreateProduct() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState([]);
+  const [newCategory, setNewCategory] = useState("");
+  const [categories, setCategories] = useState(["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books"]);
   const [stock, setStock] = useState("");
   const [image, setImage] = useState([]);
   const [imagePreview, setImagePreview] = useState([]);
 
-  const categories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books"];
+  useEffect(() => {
+    axios.get("/api/v1/categories").then((res) => {
+      if (res.data.categories && res.data.categories.length) {
+        setCategories(res.data.categories.map((c) => c.name));
+      }
+    }).catch(() => {});
+  }, []);
   const createProductSubmit = (e) => {
     e.preventDefault();
     const myForm = new FormData();
     myForm.set("name", name);
     myForm.set("price", price);
     myForm.set("description", description);
-    myForm.set("category", category);
+    myForm.delete("category");
+    category.forEach((c) => myForm.append("category", c));
     myForm.set("stock", stock);
     image.forEach((img) => {
       myForm.append("image", img);
@@ -119,21 +129,59 @@ function CreateProduct() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
-              <select
-                required
-                name="image"
-                className="form-select"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                <option value="">Choose a Category</option>
+              <label value="">Choose a Category</label>
+              <div className="category-checkboxes">
                 {categories.map((item) => (
-                  <option value={item} key={item}>
-                    {item}
-                  </option>
+                  <label key={item} className="category-checkbox">
+                    <input
+                      type="checkbox"
+                      value={item}
+                      checked={category.includes(item)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setCategory((prev) => [...prev, item]);
+                        } else {
+                          setCategory((prev) => prev.filter((c) => c !== item));
+                        }
+                      }}
+                    />
+                    <span className="category-checkbox-label">{item}</span>
+                  </label>
                 ))}
-              </select>
-              <option value="">Choose a Category</option>
+              </div>
+              <div className="create-category-inline">
+                <input
+                  type="text"
+                  placeholder="Or create new category"
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!newCategory.trim()) return;
+                    try {
+                      await axios.post(
+                        "/api/v1/categories",
+                        { name: newCategory },
+                        { withCredentials: true },
+                      );
+                      toast.success("Category created");
+                      setNewCategory("");
+                      const res = await axios.get("/api/v1/categories");
+                      if (res.data.categories)
+                        setCategories(res.data.categories.map((c) => c.name));
+                    } catch (err) {
+                      toast.error(
+                        err.response?.data?.message ||
+                          "Failed to create category",
+                      );
+                    }
+                  }}
+                >
+                  Add
+                </button>
+              </div>
               <input
                 type="number"
                 className="form-input"
@@ -170,8 +218,10 @@ function CreateProduct() {
               </button>
             </form>
           </div>
-          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
-      <Footer />
+          <div className="admin-back">
+            <Link to="/admin/dashboard">Back to Dashboard</Link>
+          </div>
+          <Footer />
         </>
       )}
     </>

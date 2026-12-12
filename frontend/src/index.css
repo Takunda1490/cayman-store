@@ -152,12 +152,38 @@ ol {
 .admin-back {
   margin-top: calc(4rem + 1rem);
   padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
-.admin-back a {
+.admin-back a,
+.admin-back .admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--primary-main, #2563eb);
   font-weight: 600;
   text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-md);
+  background: var(--bg-card, #ffffff);
+  transition: all var(--transition-fast);
+}
+.admin-back a:hover,
+.admin-back .admin-link:hover {
+  background: var(--primary-light, #a5b4fc);
+  color: var(--primary-dark, #4f46e5);
+  border-color: var(--primary-main, #2563eb);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.admin-back a:active,
+.admin-back .admin-link:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 .admin-back a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }

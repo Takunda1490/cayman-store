@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import "../componentStyles/Navbar.css";
 import SearchIcon from "@mui/icons-material/Search";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import CloseIcon from "@mui/icons-material/Close";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -29,6 +30,7 @@ function Navbar() {
     closeMenu();
   };
   const { cartItems } = useSelector((state) => state.cart);
+  const wishlistItems = useSelector((state) => state.wishlist?.wishlistItems || []);
 
   const toggleSearch = () => setIsSearchOpen(!isSearchOpen);
 
@@ -117,6 +119,13 @@ function Navbar() {
         <Link to="/cart" className="dropdown-item" onClick={closeUserDropdown}>
           <ShoppingCartIcon className="icon icon-sm" /> Cart
         </Link>
+        <Link
+          to="/wishlist"
+          className="dropdown-item"
+          onClick={closeUserDropdown}
+        >
+          <FavoriteBorderIcon className="icon icon-sm" /> Wishlist
+        </Link>
         <button
           className="dropdown-item dropdown-logout"
           onClick={handleLogout}
@@ -195,6 +204,12 @@ function Navbar() {
         </div>
 
           <div className="navbar-icons">
+            <div className="cart-container">
+            <Link to="/wishlist" className="cart-link" aria-label="Wishlist">
+              <FavoriteBorderIcon className="icon" />
+              <span className="cart-badge">{wishlistItems.length}</span>
+            </Link>
+          </div>
             <div className="cart-container">
             <Link to="/cart" className="cart-link" aria-label="Cart">
               <ShoppingCartIcon className="icon" />

@@ -1,0 +1,30 @@
+.wishlist-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.wishlist-heading {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.empty-wishlist-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.empty-wishlist-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.empty-wishlist-submessage {
+  color: var(--text-secondary, #6b7280);
+  margin: 0 0 1rem;
+}

@@ -1,48 +1,57 @@
-import React from 'react'
-import '../AdminStyles/UsersList.css'
-import Navbar from '../components/Navbar'
-import PageTitle from '../components/PageTitle'
-import Footer from '../components/Footer'
-import { Link, useNavigate } from 'react-router-dom'
-import { Delete, Edit } from '@mui/icons-material'
-import { useDispatch, useSelector } from 'react-redux'
-import { useEffect } from 'react'
-import { clearMesssage, deleteUser, fetchUsers, removeErrors } from '../features/admin/adminSlice'
-import Loader from '../components/Loader'
-import { toast } from 'react-toastify'
+import React from "react";
+import "../AdminStyles/UsersList.css";
+import Navbar from "../components/Navbar";
+import PageTitle from "../components/PageTitle";
+import Footer from "../components/Footer";
+import { Link, useNavigate } from "react-router-dom";
+import { Delete, Edit } from "@mui/icons-material";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import {
+  clearMesssage,
+  deleteUser,
+  fetchUsers,
+  removeErrors,
+} from "../features/admin/adminSlice";
+import Loader from "../components/Loader";
+import { toast } from "react-toastify";
 
 function UsersList() {
-    const {users,loading,error,message} = useSelector(state => state.admin)
-    const dispatch = useDispatch()
-    const navigate = useNavigate()
+  const { users, loading, error, message } = useSelector(
+    (state) => state.admin,
+  );
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-    useEffect(()=>{
-        dispatch(fetchUsers())
-        if(error){
-            toast.error(error,{position:'top-center',autoClose:3000})
-            dispatch(removeErrors())
-        }
-    },[dispatch,error])
-
-    const handleDelete=(userId)=>{
-const confirm=window.confirm('Are you sure you want to delete this user?')
-if(confirm){
-    dispatch(deleteUser(userId))
-}
+  useEffect(() => {
+    dispatch(fetchUsers());
+    if (error) {
+      toast.error(error, { position: "top-center", autoClose: 3000 });
+      dispatch(removeErrors());
     }
+  }, [dispatch, error]);
 
-    useEffect(() => {
-      dispatch(fetchUsers());
-      if (error) {
-        toast.error(error, { position: "top-center", autoClose: 3000 });
-        dispatch(removeErrors());
-      }
-      if(message){
-        toast.success(message, { position: "top-center", autoClose: 3000 });
-        dispatch(clearMesssage());
-        navigate("/admin/dashboard");
-      }
-    }, [dispatch, error,message]);
+  const handleDelete = (userId) => {
+    const confirm = window.confirm(
+      "Are you sure you want to delete this user?",
+    );
+    if (confirm) {
+      dispatch(deleteUser(userId));
+    }
+  };
+
+  useEffect(() => {
+    dispatch(fetchUsers());
+    if (error) {
+      toast.error(error, { position: "top-center", autoClose: 3000 });
+      dispatch(removeErrors());
+    }
+    if (message) {
+      toast.success(message, { position: "top-center", autoClose: 3000 });
+      dispatch(clearMesssage());
+      navigate("/admin/dashboard");
+    }
+  }, [dispatch, error, message]);
 
   return (
     <>
@@ -81,7 +90,10 @@ if(confirm){
                         >
                           <Edit />
                         </Link>
-                        <button className="action-icon delete-icon" onClick={()=>handleDelete(user._id)}>
+                        <button
+                          className="action-icon delete-icon"
+                          onClick={() => handleDelete(user._id)}
+                        >
                           <Delete />
                         </button>
                       </td>
@@ -91,12 +103,14 @@ if(confirm){
               </table>
             </div>
           </div>
-          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
-      <Footer />
+          <div className="admin-back">
+            <Link to="/admin/dashboard">Back to Dashboard</Link>
+          </div>
+          <Footer />
         </>
       )}
     </>
   );
 }
 
-export default UsersList
+export default UsersList;

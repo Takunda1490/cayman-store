@@ -16,6 +16,9 @@ import {
 } from "../features/products/productSlice";
 import Loader from "../components/Loader";
 import { addItemsToCart, removeMessage } from "../features/cart/cartSlice";
+import { toggleWishlistItem } from "../features/wishlist/wishlistSlice";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { toast } from "react-toastify";
 
 function ProductDetails() {
@@ -30,6 +33,8 @@ function ProductDetails() {
 
   const { loading, error, product,reviewSuccess, reviewLoading } = useSelector((state) => state.product);
   const {loading: cartLoading, error: cartError, success,message,} = useSelector((state) => state.cart);
+  const wishlistItems = useSelector((state) => state.wishlist?.wishlistItems || []);
+  const wishlistLoading = useSelector((state) => state.wishlist?.loading);
   const dispatch = useDispatch();
   const { id } = useParams();
 
@@ -92,6 +97,18 @@ function ProductDetails() {
 
   const addToCart = ()=>{
     dispatch(addItemsToCart({id, quantity}))
+  };
+
+  const isWishlisted = wishlistItems.some((item) => item._id === product?._id);
+  const handleToggleWishlist = () => {
+    if (wishlistLoading || !product) return;
+    toast[isWishlisted ? "info" : "success"](
+      isWishlisted
+        ? `${product.name} removed from wishlist`
+        : `${product.name} added to wishlist`,
+      { position: "top-center", autoClose: 2000 },
+    );
+    dispatch(toggleWishlistItem(product));
   };
 
   const handleReviewSubmit= (e)=>{
@@ -232,6 +249,22 @@ function ProductDetails() {
                 </button>
               </>
             )}
+
+            <button
+              type="button"
+              className={`wishlist-detail-btn ${isWishlisted ? "active" : ""}`}
+              onClick={handleToggleWishlist}
+              aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+              aria-pressed={isWishlisted}
+              disabled={wishlistLoading}
+            >
+              {isWishlisted ? (
+                <FavoriteIcon className="wishlist-icon" />
+              ) : (
+                <FavoriteBorderIcon className="wishlist-icon" />
+              )}
+              {isWishlisted ? "Wishlisted" : "Add to Wishlist"}
+            </button>
 
             <form className="review-form" onSubmit={handleReviewSubmit}>
               <h3>Write A Review</h3>

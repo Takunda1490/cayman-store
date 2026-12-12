@@ -1,17 +1,36 @@
 ﻿import React, { useState } from "react";
 import "../componentStyles/Product.css";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import Rating from "./Rating";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import { toggleWishlistItem } from "../features/wishlist/wishlistSlice";
 
 function Product({ product }) {
   const [rating, setRating] = useState(0);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const dispatch = useDispatch();
+  const wishlistItems = useSelector((state) => state.wishlist?.wishlistItems || []);
+  const wishlistLoading = useSelector((state) => state.wishlist?.loading);
+  const isWishlisted = wishlistItems.some((item) => item._id === product._id);
 
   const handleRatingChange = (newRating) => {
     setRating(newRating);
+  };
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (wishlistLoading) return;
+    toast[isWishlisted ? "info" : "success"](
+      isWishlisted
+        ? `${product.name} removed from wishlist`
+        : `${product.name} added to wishlist`,
+      { position: "top-center", autoClose: 2000 },
+    );
+    dispatch(toggleWishlistItem(product));
   };
 
   const discount = product.discountPercentage
@@ -32,14 +51,12 @@ function Product({ product }) {
             loading="lazy"
           />
           <button
+            type="button"
             className={`wishlist-btn ${isWishlisted ? "active" : ""}`}
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             aria-pressed={isWishlisted}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              setIsWishlisted(!isWishlisted);
-            }}
+            disabled={wishlistLoading}
+            onClick={handleToggleWishlist}
           >
             {isWishlisted ? (
               <FavoriteIcon className="wishlist-icon" />

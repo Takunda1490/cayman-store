@@ -3,7 +3,9 @@ import cors from 'cors';
 import product from './features/products/productRoutes.js';
 import user from './features/users/userRoutes.js'
 import order from "./features/orders/orderRoutes.js";
+import category from './features/categories/categoryRoutes.js';
 import payment from "./features/payments/paymentRoutes.js";
+import carousel from "./features/carousel/carouselRoutes.js";
 import errorHandleMiddleware from './shared/middleware/error.js';
 import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
@@ -27,6 +29,8 @@ app.use("/api/v1", product);
 app.use("/api/v1", user);
 app.use("/api/v1", order);
 app.use("/api/v1", payment);
+app.use("/api/v1", category);
+app.use("/api/v1", carousel);
 
 //Serve static files
 /* app.use(express.static(path.join(__dirname,'.../frontend/dist')))

@@ -1,0 +1,159 @@
+.carousel-container {
+  max-width: 860px;
+  margin: calc(4rem + 1rem) auto 2rem;
+  padding: 1.5rem;
+  background: var(--bg-card, #fff);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+}
+.carousel-container h1 {
+  color: var(--primary-main, #2563eb);
+  margin-bottom: 0.25rem;
+}
+.carousel-hint {
+  color: var(--text-secondary, #6b7280);
+  margin: 0 0 1.25rem;
+}
+.carousel-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.carousel-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+.carousel-form-grid input[type="text"],
+.carousel-form-grid input[type="number"],
+.carousel-form-grid input[type="file"] {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--bg-secondary, #d1d5db);
+  border-radius: 8px;
+  background: var(--bg-card, #f9fafb);
+  color: var(--text-primary, #111827);
+  font-weight: 400;
+}
+.carousel-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+.carousel-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #d1d5db);
+  margin-bottom: 1rem;
+}
+.carousel-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.carousel-form-actions button[type="submit"] {
+  padding: 0.6rem 1.2rem;
+  background: var(--primary-main, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.carousel-form-actions button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.carousel-cancel {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: var(--text-primary, #111827);
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.carousel-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.carousel-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+.carousel-item > img {
+  width: 120px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.carousel-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary, #111827);
+}
+.carousel-item-meta {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.85rem;
+}
+.carousel-badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.carousel-badge.on {
+  background: #dcfce7;
+  color: #166534;
+}
+.carousel-badge.off {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.carousel-item-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.edit-slide-btn,
+.delete-slide-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+.edit-slide-btn {
+  color: var(--primary-main, #2563eb);
+}
+.delete-slide-btn {
+  color: #dc2626;
+}
+@media (max-width: 768px) {
+  .carousel-container {
+    margin: calc(4rem + 0.5rem) 1rem 1rem;
+    padding: 1rem;
+  }
+  .carousel-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .carousel-item {
+    align-items: flex-start;
+  }
+  .carousel-item > img {
+    width: 84px;
+    height: 54px;
+  }
+}

@@ -12,6 +12,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import NoProducts from "../components/NoProducts";
 import Pagination from "../components/Pagination";
+import axios from "axios";
 
 function Products() {
   const { loading, error, products, resultsPerPage, productCount } =
@@ -26,6 +27,7 @@ function Products() {
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(pageFromURL);
   const [searchQuery, setSearchQuery] = useState(keyword || "");
+  const [categories, setCategories] = useState([]);
   const handleSearch = (e) => {
     e.preventDefault();
     const newSearchParams = new URLSearchParams(location.search);
@@ -34,8 +36,22 @@ function Products() {
     else newSearchParams.delete("keyword");
     navigate(`?${newSearchParams.toString()}`);
   };
-  const staticCategories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books", "laptops", "tv", "fruit"];
-  const categories = [...new Set([...staticCategories, ...products.map((p) => p.category).filter(Boolean)])];
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const { data } = await axios.get("/api/v1/categories");
+        const list = (data.categories || data || []).map((c) => (typeof c === "string" ? c : c.name)).filter(Boolean);
+        if (list.length) setCategories([...new Set(list)]);
+      } catch {
+        // fallback handled by product-derived categories below
+      }
+    };
+    fetchCategories();
+  }, []);
+
+  const productCategories = products.flatMap((p) => (Array.isArray(p.category) ? p.category : [p.category])).filter(Boolean);
+  const displayCategories = categories.length ? categories : [...new Set(productCategories)];
 
   useEffect(() => {
     dispatch(getProduct({ keyword, page: currentPage, category }));
@@ -68,6 +84,8 @@ function Products() {
   const handleCategoryClick = (category) => {
     const newSearchParams = new URLSearchParams(location.search);
     newSearchParams.delete("page");
+    if (category) newSearchParams.set("category", category);
+    else newSearchParams.delete("category");
     navigate(`?${newSearchParams.toString()}`);
   };
 
@@ -84,14 +102,15 @@ function Products() {
               <details className="filter-details" open>
                 <summary className="filter-heading">CATEGORIES</summary>
                 <ul>
-                  {categories.map((category) => {
+                  <li onClick={() => handleCategoryClick(null)}>All</li>
+                  {displayCategories.map((cat) => {
                     return (
                       <li
-                        key={category}
-                        onClick={() => handleCategoryClick(category)}
+                        key={cat}
+                        onClick={() => handleCategoryClick(cat)}
                       >
                         {" "}
-                        {category}
+                        {cat}
                       </li>
                     );
                   })}

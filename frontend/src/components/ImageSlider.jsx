@@ -3,51 +3,73 @@ import "../componentStyles/ImageSlider.css";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
-const slides = [
+// Fallback used only if the carousel API is unreachable / empty
+const FALLBACK_SLIDES = [
   {
-    id: 1,
-    image: "/images/banner1.jpg",
+    id: "fallback-1",
+    image: "/images/banners%20and%20logos/banner1.jpg",
     title: "Summer Collection",
     subtitle: "Up to 40% off on selected styles",
-    link: "/products?category=summer",
+    link: "/products",
+    buttonText: "Shop now",
   },
   {
-    id: 2,
-    image: "/images/banner2.jpg",
+    id: "fallback-2",
+    image: "/images/banners%20and%20logos/banner2.jpg",
     title: "Tech Gadgets",
     subtitle: "Latest electronics and accessories",
-    link: "/products?category=electronics",
+    link: "/products",
+    buttonText: "Shop now",
   },
   {
-    id: 3,
-    image: "/images/banner3.jpg",
+    id: "fallback-3",
+    image: "/images/banners%20and%20logos/banner3.jpg",
     title: "Home Essentials",
     subtitle: "Everything for a modern living space",
-    link: "/products?category=home",
-  },
-  {
-    id: 4,
-    image: "/images/banner4.jpg",
-    title: "Fashion Forward",
-    subtitle: "New season apparel & footwear",
-    link: "/products?category=fashion",
-  },
-  {
-    id: 5,
-    image: "/images/banner5.jpg",
-    title: "Audio Gear",
-    subtitle: "Headphones, speakers and more",
-    link: "/products?category=audio",
+    link: "/products",
+    buttonText: "Shop now",
   },
 ];
 
 function ImageSlider() {
+  const [slides, setSlides] = useState(FALLBACK_SLIDES);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef(null);
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const fetchSlides = async () => {
+      try {
+        const { data } = await axios.get("/api/v1/carousel");
+        const fetched = (data.slides || [])
+          .filter((s) => s.imageUrl)
+          .map((s) => ({
+            id: s._id || s.imageUrl,
+            image: s.imageUrl,
+            title: s.title || "",
+            subtitle: s.subtitle || "",
+            link: s.link || "/products",
+            buttonText: s.buttonText || "Shop now",
+          }));
+        if (!cancelled && fetched.length) setSlides(fetched);
+      } catch {
+        // keep fallback slides
+      }
+    };
+    fetchSlides();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (currentIndex >= slides.length) setCurrentIndex(0);
+  }, [slides, currentIndex]);
 
   const total = slides.length;
 
@@ -125,7 +147,7 @@ function ImageSlider() {
                     e.stopPropagation();
                   }}
                 >
-                  Shop now <span aria-hidden="true">→</span>
+                  {slide.buttonText || "Shop now"} <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -137,7 +159,6 @@ function ImageSlider() {
           className="slider-arrow slider-arrow-prev"
           onClick={(e) => { e.stopPropagation(); prev(); }}
           aria-label="Previous slide"
-          disabled={isPaused}
         >
           <ChevronLeft />
         </button>
@@ -145,7 +166,6 @@ function ImageSlider() {
           className="slider-arrow slider-arrow-next"
           onClick={(e) => { e.stopPropagation(); next(); }}
           aria-label="Next slide"
-          disabled={isPaused}
         >
           <ChevronRight />
         </button>

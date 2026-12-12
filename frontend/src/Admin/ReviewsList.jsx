@@ -100,13 +100,15 @@ function ReviewsList() {
                     <td>{product.numOfReviews}</td>
                     <td>
                       {product.numOfReviews > 0 && (
-                          <button
-                            className="action-btn view-btn"
-                            onClick={() => navigate(`/admin/reviews/${product._id}`)}
-                          >
-                            View Reviews
-                          </button>
-                        )}
+                        <button
+                          className="action-btn view-btn"
+                          onClick={() =>
+                            navigate(`/admin/reviews/${product._id}`)
+                          }
+                        >
+                          View Reviews
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -150,8 +152,10 @@ function ReviewsList() {
               </div>
             )}
           </div>
-          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
-      <Footer />
+          <div className="admin-back">
+            <Link to="/admin/dashboard">Back to Dashboard</Link>
+          </div>
+          <Footer />
         </>
       )}
     </>

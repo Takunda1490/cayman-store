@@ -3,6 +3,7 @@ import HandleError from "../../shared/utils/handleError.js";
 import handleAsyncError from "../../shared/middleware/handleAsyncError.js";
 import APIFunctionality from "../../shared/utils/apiFunctionality.js";
 import { imagekitInstance } from "../../server.js";
+import { uploadCompressedImage } from "../../shared/utils/imageUpload.js";
 
 // Creating Products
 export const createProducts = handleAsyncError(async (req, res, next) => {
@@ -18,15 +19,17 @@ export const createProducts = handleAsyncError(async (req, res, next) => {
   const imageLinks = [];
   if (image && image.length) {
     for (let i = 0; i < image.length; i++) {
-      const result = await imagekitInstance.files.upload({
-        file: image[i],
+      const uploaded = await uploadCompressedImage(image[i], {
         fileName: `product_${Date.now()}_${i}`,
         folder: "products",
+        preset: "product",
       });
-      imageLinks.push({
-        public_id: result.file_id,
-        url: result.url,
-      });
+      if (uploaded) {
+        imageLinks.push({
+          public_id: uploaded.public_id,
+          url: uploaded.url,
+        });
+      }
     }
   }
 
@@ -104,18 +107,20 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
       }
     }
 
-    // Upload new images
+    // Upload new images (compressed)
     const imageLinks = [];
     for (let i = 0; i < images.length; i++) {
-      const result = await imagekitInstance.files.upload({
-        file: images[i],
+      const uploaded = await uploadCompressedImage(images[i], {
         fileName: `product_${Date.now()}_${i}`,
         folder: "products",
+        preset: "product",
       });
-      imageLinks.push({
-        public_id: result.file_id,
-        url: result.url,
-      });
+      if (uploaded) {
+        imageLinks.push({
+          public_id: uploaded.public_id,
+          url: uploaded.url,
+        });
+      }
     }
     req.body.image = imageLinks;
   }

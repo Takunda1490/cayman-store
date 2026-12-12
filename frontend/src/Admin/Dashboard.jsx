@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import '../AdminStyles/Dashboard.css'
-import {   AddBox, AttachMoney, CheckCircle, Dashboard as DashboardIcon, Error, Instagram, Inventory, LinkedIn, People, ShoppingCart, Star, YouTube} from '@mui/icons-material'
+import {   AddBox, AttachMoney, CheckCircle, Dashboard as DashboardIcon, Error, Instagram, Inventory, LinkedIn, People, ShoppingCart, Slideshow, Star, YouTube} from '@mui/icons-material'
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import PageTitle from '../components/PageTitle';
@@ -42,6 +42,18 @@ const totalReviews = products.reduce((acc,product)=>acc+(product.reviews.length|
               <Link to="/admin/product/create">
                 <AddBox className="nav-icon" />
                 Create Products
+              </Link>
+            </div>
+
+            <div className="nav-section">
+              <h3>Storefront</h3>
+              <Link to="/admin/carousel">
+                <Slideshow className="nav-icon" />
+                Carousel Slides
+              </Link>
+              <Link to="/admin/categories">
+                <Inventory className="nav-icon" />
+                Categories
               </Link>
             </div>
 

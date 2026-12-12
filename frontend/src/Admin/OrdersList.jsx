@@ -45,13 +45,12 @@ function OrdersList() {
       dispatch(removeErrors());
     }
     if (success) {
-      toast.success(message, { position: "top-center",autoClose: 3000 });
+      toast.success(message, { position: "top-center", autoClose: 3000 });
       dispatch(removeSuccess());
       dispatch(clearMesssage());
-          dispatch(fetchAllOrders());
-
+      dispatch(fetchAllOrders());
     }
-  }, [dispatch, error,success,message]);
+  }, [dispatch, error, success, message]);
 
   if (orders && orders.length === 0) {
     return (
@@ -116,8 +115,10 @@ function OrdersList() {
               </table>
             </div>
           </div>
-          <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
-      <Footer />
+          <div className="admin-back">
+            <Link to="/admin/dashboard">Back to Dashboard</Link>
+          </div>
+          <Footer />
         </>
       )}
     </>

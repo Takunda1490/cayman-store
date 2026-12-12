@@ -11,6 +11,7 @@ import UserDashboard from "./User/UserDashboard";
 import { useDispatch, useSelector } from "react-redux";
 import { loadUser } from "./features/user/userSlice";
 import Profile from "./User/Profile";
+import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
 import UpdatePassword from "./User/UpdatePassword";
 import ForgotPassword from "./User/ForgotPassword";
@@ -33,6 +34,10 @@ import OrdersList from "./Admin/OrdersList";
 import UpdateOrder from "./Admin/UpdateOrder";
 import ProductReviews from "./Admin/ProductReviews";
 import ReviewsList from "./Admin/ReviewsList";
+import CategoriesList from "./Admin/CategoriesList";
+import CarouselList from "./Admin/CarouselList";
+import Wishlist from "./pages/Wishlist";
+import { fetchWishlist } from "./features/wishlist/wishlistSlice";
 
 
 function App() {
@@ -41,11 +46,13 @@ function App() {
   useEffect(() => {
     if (isAuthenticated) {
       dispatch(loadUser());
+      dispatch(fetchWishlist());
     }
   }, [dispatch, isAuthenticated]);
 
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />
@@ -70,6 +77,7 @@ function App() {
         <Route path="/password/forgot" element={<ForgotPassword />} />
         <Route path="/reset/:token" element={<ResetPassword />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route
           path="/shipping"
           element={<ProtectedRoute element={<Shipping />} />}
@@ -140,6 +148,18 @@ function App() {
           path="/admin/reviews"
           element={
             <ProtectedRoute element={<ReviewsList />} adminOnly={true} />
+          }
+        />
+        <Route
+          path="/admin/categories"
+          element={
+            <ProtectedRoute element={<CategoriesList />} adminOnly={true} />
+          }
+        />
+        <Route
+          path="/admin/carousel"
+          element={
+            <ProtectedRoute element={<CarouselList />} adminOnly={true} />
           }
         />
         <Route

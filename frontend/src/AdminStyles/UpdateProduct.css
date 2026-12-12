@@ -1,7 +1,7 @@
 
 .update-product-wrapper {
     width: 700px;
-    margin: 40px auto;
+    margin: 80px auto;
     padding: 32px;
     background: #fff;
     border-radius: 16px;
@@ -141,4 +141,45 @@
   .update-product-submit-btn {
     width: 100%;
   }
+}
+
+.category-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+.category-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-primary, #111827);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.category-checkbox-label {
+  margin-left: 4px;
+}
+.create-category-inline {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.create-category-inline input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  background: var(--bg-secondary, #f9fafb);
+  color: var(--text-primary, #111827);
+}
+.create-category-inline button {
+  padding: 0.5rem 1rem;
+  background: var(--primary-main, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
 }

@@ -14,35 +14,52 @@ import {
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProductDetails } from "../features/products/productSlice";
+import axios from "axios";
 
 function UpdateProduct() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [newCategory, setNewCategory] = useState("");
   const [stock, setStock] = useState("");
   const [image, setImage] = useState([]);
   const [oldImage, setOldImage] = useState([]);
   const [imagePreview, setImagePreview] = useState([]);
-  const { success, error, loading } = useSelector((state) => state.admin);
 
   const { product } = useSelector((state) => state.product);
+  const { success, error, loading } = useSelector((state) => state.admin);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { updateId } = useParams();
-
-  const categories = ["mobile", "laptop", "camera", "accessories", "fashion", "shoes", "home", "books"];
 
   useEffect(() => {
     dispatch(getProductDetails(updateId));
   }, [dispatch, updateId]);
 
   useEffect(() => {
+    axios
+      .get("/api/v1/categories")
+      .then((res) => {
+        if (res.data.categories && res.data.categories.length) {
+          setCategories(res.data.categories.map((c) => c.name));
+        }
+      })
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
     if (product) {
       setName(product.name);
       setPrice(product.price);
       setDescription(product.description);
-      setCategory(product.category);
+      setCategory(
+        Array.isArray(product.category)
+          ? product.category
+          : product.category
+            ? [product.category]
+            : [],
+      );
       setStock(product.stock);
       setOldImage(product.image);
     }
@@ -71,7 +88,8 @@ function UpdateProduct() {
     myForm.set("name", name);
     myForm.set("price", price);
     myForm.set("description", description);
-    myForm.set("category", category);
+    myForm.delete("category");
+    category.forEach((c) => myForm.append("category", c));
     myForm.set("stock", stock);
     image.forEach((img) => {
       myForm.append("image", img);
@@ -138,20 +156,54 @@ function UpdateProduct() {
               onChange={(e) => setDescription(e.target.value)}
             ></textarea>
             <label htmlFor="category">Product Category</label>
-            <select
-              id="category"
-              name="category"
-              className="update-product-select"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="">Choose a category</option>
+            <div className="category-checkboxes">
               {categories.map((item) => (
-                <option value={item} key={item}>
-                  {item}
-                </option>
+                <label key={item} className="category-checkbox">
+                  <input
+                    type="checkbox"
+                    value={item}
+                    checked={category.includes(item)}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setCategory((prev) => [...prev, item]);
+                      } else {
+                        setCategory((prev) => prev.filter((c) => c !== item));
+                      }
+                    }}
+                  />
+                  <span className="category-checkbox-label">{item}</span>
+                </label>
               ))}
-            </select>
+            </div>
+            <div className="create-category-inline">
+              <input
+                type="text"
+                placeholder="Or create new category"
+                value={newCategory}
+                onChange={(e) => setNewCategory(e.target.value)}
+              />
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!newCategory.trim()) return;
+                  try {
+                    await axios.post(
+                      "/api/v1/categories",
+                      { name: newCategory },
+                      { withCredentials: true },
+                    );
+                    const res = await axios.get("/api/v1/categories");
+                    if (res.data.categories)
+                      setCategories(res.data.categories.map((c) => c.name));
+                    setNewCategory("");
+                  } catch (err) {
+                    // ignore
+                  }
+                }}
+              >
+                Add
+              </button>
+            </div>
             <label htmlFor="stock">Product Stock</label>
             <input
               type="number"
@@ -198,8 +250,11 @@ function UpdateProduct() {
             </button>
           </form>
         </div>
-        <div className="admin-back"><a href="/admin/dashboard">Back to Dashboard</a></div>
-      <Footer />
+        <div className="admin-back">
+          {" "}
+          <Link to="/admin/dashboard">Back to Dashboard</Link>
+        </div>
+        <Footer />
       </>
     </>
   );

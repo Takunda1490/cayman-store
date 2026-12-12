@@ -4,7 +4,9 @@ import HandleError from "../../shared/utils/handleError.js";
 import { sendToken } from "../../shared/utils/jwtToken.js";
 import { sendEmail } from "../../shared/utils/sendEmail.js";
 import crypto from "crypto";
+import Product from "../products/productModel.js";
 import { imagekitInstance } from "../../server.js";
+import { uploadCompressedImage } from "../../shared/utils/imageUpload.js";
 
 
 // register user
@@ -13,12 +15,14 @@ export const registerUser = handleAsyncError(async (req, res) => {
     const { name, email, password, avatar } = req.body;
     let avatarData = { public_id: "", url: "" };
     if (avatar) {
-      const myCloud = await imagekitInstance.files.upload({
-        file: avatar,
+      const uploaded = await uploadCompressedImage(avatar, {
         fileName: `avatar_${Date.now()}`,
         folder: "avatars",
+        preset: "avatar",
       });
-      avatarData = { public_id: myCloud.file_id, url: myCloud.url };
+      if (uploaded) {
+        avatarData = { public_id: uploaded.public_id, url: uploaded.url };
+      }
     }
 
     const user = await User.create({
@@ -181,15 +185,17 @@ if (avatar) {
       await imagekitInstance.files.delete(existingUser.avatar.public_id);
     }
 
-    const myCloud = await imagekitInstance.files.upload({
-      file: avatar,
+    const uploaded = await uploadCompressedImage(avatar, {
       fileName: `avatar_${Date.now()}`,
       folder: "avatars",
+      preset: "avatar",
     })
 
-    updateUserDetails.avatar={
-      public_id:myCloud.file_id,
-      url:myCloud.url,
+    if (uploaded) {
+      updateUserDetails.avatar = {
+        public_id: uploaded.public_id,
+        url: uploaded.url,
+      };
     }
   }
   }
@@ -273,5 +279,51 @@ await User.findByIdAndDelete(req.params.id);
       success:true,
       message:"User deleted successfully"
     })
-  
+   
+});
+
+// Get wishlist (populated products)
+export const getWishlist = handleAsyncError(async (req, res, next) => {
+  const user = await User.findById(req.user.id).populate("wishlist");
+  if (!user) {
+    return next(new HandleError("User not found", 404));
+  }
+  res.status(200).json({
+    success: true,
+    wishlist: user.wishlist,
+    wishlistIds: user.wishlist.map((item) => item._id),
+  });
+});
+
+// Toggle wishlist item (add if absent, remove if present)
+export const toggleWishlist = handleAsyncError(async (req, res, next) => {
+  const productId = req.params.id;
+  const product = await Product.findById(productId);
+  if (!product) {
+    return next(new HandleError("Product not found", 404));
+  }
+  const user = await User.findById(req.user.id);
+  if (!user) {
+    return next(new HandleError("User not found", 404));
+  }
+  const index = user.wishlist.findIndex(
+    (item) => item.toString() === productId.toString(),
+  );
+  let added;
+  if (index > -1) {
+    user.wishlist.splice(index, 1);
+    added = false;
+  } else {
+    user.wishlist.push(productId);
+    added = true;
+  }
+  await user.save({ validateBeforeSave: false });
+  const populated = await User.findById(req.user.id).populate("wishlist").select("wishlist");
+  res.status(200).json({
+    success: true,
+    added,
+    message: added ? "Added to wishlist" : "Removed from wishlist",
+    wishlist: populated.wishlist,
+    wishlistIds: populated.wishlist.map((item) => item._id),
+  });
 });
