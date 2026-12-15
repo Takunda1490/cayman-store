@@ -9,6 +9,8 @@ import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === "true";
+
 function Payment() {
   const orderItem = JSON.parse(sessionStorage.getItem("orderItem"));
   const { user } = useSelector((state) => state.user);
@@ -16,6 +18,19 @@ function Payment() {
   const navigate = useNavigate();
 
   const completePayment = async (amount) => {
+    if (isDemoMode) {
+      // Simulate payment processing delay
+      await new Promise((r) => setTimeout(r, 800));
+      const demoOrderId = `DEMO-${Date.now()}`;
+      toast.success(`Demo payment successful! Order: ${demoOrderId}`, {
+        position: "top-center",
+        autoClose: 3000,
+      });
+      sessionStorage.setItem("paynowReference", demoOrderId);
+      navigate("/paymentSuccess");
+      return;
+    }
+
     try {
       const { data: orderData } = await axios.post("/api/v1/payment/process", {
         amount,
