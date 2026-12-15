@@ -18,6 +18,10 @@
       "onFail": "download"
     }
   },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
   "type": "module",
   "dependencies": {
     "@imagekit/nodejs": "^7.12.1",

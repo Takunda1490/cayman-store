@@ -5,8 +5,8 @@ services:
     runtime: node
     repo: https://github.com/Takunda1490/MERN_Ecommerce
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: corepack enable && pnpm install && pnpm run build
+    startCommand: pnpm start
     healthCheckPath: /api/v1/products
     envVars:
       - key: NODE_ENV
@@ -36,19 +36,5 @@ services:
       - key: FRONTEND_URL
         value: https://mern-ecommerce-frontend.onrender.com
 
-  # Frontend (Vite SPA, served as static site)
-  - type: static
-    name: mern-ecommerce-frontend
-    repo: https://github.com/Takunda1490/MERN_Ecommerce
-    plan: free
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: frontend/dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://mern-ecommerce-api.onrender.com
-      - key: VITE_DEMO_MODE
-        value: "true"
-
-databases:
-  # Optional: MongoDB Atlas is external; Render doesn't host MongoDB
-  # Add a PostgreSQL/Redis if needed later
+  # Frontend (Vite SPA) - create separately as Static Site in Render dashboard
+  # Blueprint doesn't support static sites; use render.yaml for backend only
