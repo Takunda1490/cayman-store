@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
-    "build": "pnpm run build --prefix frontend"
+    "build": "pnpm --filter frontend run build"
   },
   "keywords": [],
   "author": "",
