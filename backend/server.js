@@ -1,14 +1,13 @@
 import app from './app.js';
 import dotenv from 'dotenv';
 import { connectMongoDatabase } from './config/db.js';
-if (process.env.NODE_ENV !== "PRODUCTION") {
-  dotenv.config({ path: "backend/config/config.env" });
-}
 import { Paynow } from 'paynow';
 import ImageKit from '@imagekit/nodejs';
 
-dotenv.config({path:'backend/config/config.env'});
-connectMongoDatabase();
+// Load env before any env-dependent code runs (app.js reads FRONTEND_URL).
+dotenv.config({ path: "backend/config/config.env" });
+
+await connectMongoDatabase();
 
 export const imagekitInstance = new ImageKit({
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY,

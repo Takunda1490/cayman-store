@@ -32,11 +32,14 @@ app.use("/api/v1", payment);
 app.use("/api/v1", category);
 app.use("/api/v1", carousel);
 
-//Serve static files
-/* app.use(express.static(path.join(__dirname,'.../frontend/dist')))
-app.get('*',(_,res)=>{
-    res.sendFile(path.resolve(__dirname, ".../frontend/dist/index.html"));
-}) */
+// Serve frontend build in production (SPA fallback)
+if (process.env.NODE_ENV === "PRODUCTION") {
+  const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+  app.use(express.static(frontendDist));
+  app.get(/.*/, (_, res) => {
+    res.sendFile(path.resolve(frontendDist, "index.html"));
+  });
+}
 
 app.use(errorHandleMiddleware)
 if (process.env.NODE_ENV !== "PRODUCTION") {

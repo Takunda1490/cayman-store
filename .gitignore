@@ -1,5 +1,8 @@
 # Environment
-config.env
+backend/config/config.env
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
 .env
 .env.local
 .env.*.local
@@ -11,6 +14,9 @@ node_modules/
 frontend/dist
 frontend/dist-ssr
 *.local
+
+# Debug scripts
+backend/scripts/_diag*.mjs
 
 # Logs
 logs

@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import PageTitle from "../components/PageTitle";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { useEffect } from "react";

@@ -90,7 +90,9 @@ export const requestPasswordReset = handleAsyncError(async (req, res, next) => {
     );
   }
 
-  const resetPasswordURL = `${req.protocol}://${req.get('host')}/reset/${resetToken}`;
+  const resetPasswordURL = `${
+    process.env.FRONTEND_URL || `${req.protocol}://${req.get("host")}`
+  }/reset/${resetToken}`;
   const message = `Use the following link to reset your password: ${resetPasswordURL}.\n\nThis link will expire in 30 minutes.\n\nIf you didn't request a password reset, please ignore this message.`;
   try {
     // send email
@@ -144,6 +146,9 @@ export const resetPassword = handleAsyncError(async (req, res, next) => {
 // get user details
 export const getUserDetails = handleAsyncError(async (req, res, next) => {
   const user = await User.findById(req.user.id);
+  if (!user) {
+    return next(new HandleError("User not found", 404));
+  }
   res.status(200).json({
     success: true,
     user,
@@ -271,10 +276,15 @@ export const deleteUser = handleAsyncError(async (req, res, next) => {
     return next(new HandleError(`User doesn't exist`,400))
   }
 
-const imageId=user.avatar.public_id
-await imagekitInstance.files.delete(imageId)
+if (user.avatar?.public_id) {
+    try {
+      await imagekitInstance.files.delete(user.avatar.public_id);
+    } catch {
+      // ignore image deletion errors
+    }
+  }
 
-await User.findByIdAndDelete(req.params.id);
+  await User.findByIdAndDelete(req.params.id);
     res.status(200).json({
       success:true,
       message:"User deleted successfully"

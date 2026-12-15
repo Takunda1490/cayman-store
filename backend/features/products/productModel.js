@@ -13,7 +13,7 @@ const productSchema = new mongoose.Schema({
   price: {
     type: Number,
     required: [true, "Please Enter Product Price"],
-    maxLength: [7, "Price cannot exceed 7 digits"],
+    max: [9999999, "Price cannot exceed 7 digits"],
   },
   ratings: {
     type: Number,
@@ -36,7 +36,7 @@ const productSchema = new mongoose.Schema({
   stock: {
     type: Number,
     required: [true, "Please Enter Product Stock"],
-    maxLength: [5, "Price cannot exceed 5 digits"],
+    max: [99999, "Stock cannot exceed 5 digits"],
     default: 1,
   },
   numOfReviews: {

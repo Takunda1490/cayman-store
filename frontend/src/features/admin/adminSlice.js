@@ -23,14 +23,9 @@ export const createProduct = createAsyncThunk(
   "admin/createProduct",
   async (productData, { rejectWithValue }) => {
     try {
-      const config = {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      };
       const link = "/api/v1/admin/product/create";
 
-      const { data } = await axios.post(link, productData, config);
+      const { data } = await axios.post(link, productData);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Product creation failed");
@@ -43,14 +38,9 @@ export const updateProduct = createAsyncThunk(
   "admin/updateProduct",
   async ({ id, formData }, { rejectWithValue }) => {
     try {
-      const config = {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      };
       const link = `/api/v1/admin/product/${id}`;
 
-      const { data } = await axios.put(link, formData, config);
+      const { data } = await axios.put(link, formData);
       return data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Product update failed");

@@ -1,20 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../CartStyles/Shipping.css";
 import PageTitle from "../components/PageTitle";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
-import { Country, State, City } from "country-state-city";
 import { toast } from "react-toastify";
 import { saveShippingInfo } from "../features/cart/cartSlice";
 import CheckoutPath from "./CheckoutPath";
 import { useNavigate } from "react-router-dom";
 
-
 function Shipping() {
   const { shippingInfo } = useSelector((state) => state.cart);
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [address, setAddress] = useState(shippingInfo.address || "");
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "");
   const [phoneNo, setPhoneNo] = useState(shippingInfo.phoneNo || "");
@@ -22,19 +20,33 @@ function Shipping() {
   const [state, setState] = useState(shippingInfo.state || "");
   const [city, setCity] = useState(shippingInfo.city || "");
 
+  const [geo, setGeo] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    import("country-state-city").then((mod) => {
+      if (!cancelled) setGeo(mod);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const shippingInfoSubmit = (e) => {
     e.preventDefault();
-    if(phoneNo.length!==10){
-        toast.error('Invalid Phone Number! Phone number should be 10 digits',{
-            position:'top-center',
-            autoClose:3000
-        }) 
-        return
+    if (phoneNo.length !== 10) {
+      toast.error("Invalid Phone Number! Phone number should be 10 digits", {
+        position: "top-center",
+        autoClose: 3000,
+      });
+      return;
     }
-    dispatch(saveShippingInfo({address,pinCode,phoneNo,country,state,city}))
-    navigate('/order/confirm')
-    
+    dispatch(saveShippingInfo({ address, pinCode, phoneNo, country, state, city }));
+    navigate("/order/confirm");
   };
+
+  const Country = geo?.Country;
+  const State = geo?.State;
+  const City = geo?.City;
 
   return (
     <>

@@ -99,15 +99,7 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
   }
 
   if (images.length > 0) {
-    for (let i = 0; i < product.image.length; i++) {
-      try {
-        await imagekitInstance.files.delete(product.image[i].public_id);
-      } catch (e) {
-        // ignore
-      }
-    }
-
-    // Upload new images (compressed)
+    // Upload new images FIRST so old images are never lost if upload fails.
     const imageLinks = [];
     for (let i = 0; i < images.length; i++) {
       const uploaded = await uploadCompressedImage(images[i], {
@@ -122,7 +114,19 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
         });
       }
     }
-    req.body.image = imageLinks;
+
+    // Only replace images when new uploads succeeded.
+    if (imageLinks.length > 0) {
+      // Delete old images from ImageKit (best effort).
+      for (let i = 0; i < product.image.length; i++) {
+        try {
+          await imagekitInstance.files.delete(product.image[i].public_id);
+        } catch (e) {
+          // ignore image deletion errors
+        }
+      }
+      req.body.image = imageLinks;
+    }
   }
 
   product = await Product.findByIdAndUpdate(req.params.id, req.body, {

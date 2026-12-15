@@ -11,6 +11,7 @@ import {
   removeSuccess,
 } from "../features/admin/adminSlice";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 function CreateProduct() {
@@ -80,7 +81,7 @@ function CreateProduct() {
       setName("");
       setPrice("");
       setDescription("");
-      setCategory("");
+      setCategory([]);
       setStock("");
       setImage([]);
       setImagePreview([]);

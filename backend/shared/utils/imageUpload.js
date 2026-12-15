@@ -92,7 +92,9 @@ export const uploadCompressedImage = async (
   });
 
   return {
-    public_id: result.file_id,
+    // @imagekit/nodejs v7 returns `fileId` (not `file_id`); keep the fallback
+    // so public_id is never silently undefined in MongoDB.
+    public_id: result.fileId ?? result.file_id,
     url: result.url,
   };
 };

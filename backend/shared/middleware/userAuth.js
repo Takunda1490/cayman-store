@@ -17,12 +17,18 @@ export const verifyUserAuth = handleAsyncError(async (req, res, next) => {
   const decodedData = jwt.verify(token, process.env.JWT_SECRET_KEY);
 
   req.user = await User.findById(decodedData.id);
+  if (!req.user) {
+    return next(new HandleError("User not found", 401));
+  }
   next();
 });
 
 
 export const roleBasedAccess = (...roles)=>{
     return(req,res,next)=>{
+        if(!req.user){
+            return next(new HandleError("User not found", 401));
+        }
         if(!roles.includes(req.user.role)){
             return next(new HandleError(`Role - ${req.user.role} is not allowed to access the resource`, 403))
         }

@@ -16,6 +16,33 @@ export const createNewOrder = handleAsyncError(async (req, res, next) => {
     totalPrice,
   } = req.body;
 
+  if (!orderItems || orderItems.length === 0) {
+    return next(new HandleError("No order items provided", 400));
+  }
+
+  // Validate that every product exists and has sufficient stock.
+  for (const item of orderItems) {
+    const product = await Product.findById(item.product);
+    if (!product) {
+      return next(new HandleError(`Product not found: ${item.product}`, 400));
+    }
+    if (product.stock < item.quantity) {
+      return next(
+        new HandleError(
+          `Insufficient stock for ${product.name}. Available: ${product.stock}`,
+          400,
+        ),
+      );
+    }
+  }
+
+  // Decrement stock for each ordered item.
+  for (const item of orderItems) {
+    const product = await Product.findById(item.product);
+    product.stock -= item.quantity;
+    await product.save({ validateBeforeSave: false });
+  }
+
   const order = await Order.create({
     shippingInfo,
     orderItems,

@@ -16,4 +16,10 @@ export const store = configureStore({
     admin: adminReducer,
     wishlist: wishlistReducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        warnAfter: 128,
+      },
+    }),
 });

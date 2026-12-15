@@ -12,7 +12,7 @@ import {
   updateProduct,
 } from "../features/admin/adminSlice";
 import { toast } from "react-toastify";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { getProductDetails } from "../features/products/productSlice";
 import axios from "axios";
 
@@ -222,7 +222,7 @@ function UpdateProduct() {
                 multiple
                 className="update-product-file-input"
                 name="image"
-                onClick={handleImageChange}
+                onChange={handleImageChange}
               />
             </div>
             <div className="update-product-preview-wrapper">
