@@ -1,0 +1,54 @@
+services:
+  # Backend API (Node/Express)
+  - type: web
+    name: mern-ecommerce-api
+    runtime: node
+    repo: https://github.com/Takunda1490/MERN_Ecommerce
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/products
+    envVars:
+      - key: NODE_ENV
+        value: PRODUCTION
+      - key: PORT
+        value: "8000"
+      - key: DB_URI
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: "3d"
+      - key: EXPIRE_COOKIE
+        value: "3"
+      - key: SMTP_SERVICE
+        value: "gmail"
+      - key: SMTP_MAIL
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: IMAGEKIT_PUBLIC_KEY
+        sync: false
+      - key: IMAGEKIT_ENDPOINT
+        sync: false
+      - key: FRONTEND_URL
+        value: https://mern-ecommerce-frontend.onrender.com
+
+  # Frontend (Vite SPA, served as static site)
+  - type: static
+    name: mern-ecommerce-frontend
+    repo: https://github.com/Takunda1490/MERN_Ecommerce
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://mern-ecommerce-api.onrender.com
+      - key: VITE_DEMO_MODE
+        value: "true"
+
+databases:
+  # Optional: MongoDB Atlas is external; Render doesn't host MongoDB
+  # Add a PostgreSQL/Redis if needed later
