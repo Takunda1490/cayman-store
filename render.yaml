@@ -5,7 +5,7 @@ services:
     runtime: node
     repo: https://github.com/Takunda1490/MERN_Ecommerce
     plan: free
-    buildCommand: corepack enable && pnpm install && pnpm run build
+    buildCommand: npm install -g pnpm && pnpm install && pnpm run build
     startCommand: pnpm start
     healthCheckPath: /api/v1/products
     envVars:
@@ -35,6 +35,3 @@ services:
         sync: false
       - key: FRONTEND_URL
         value: https://mern-ecommerce-frontend.onrender.com
-
-  # Frontend (Vite SPA) - create separately as Static Site in Render dashboard
-  # Blueprint doesn't support static sites; use render.yaml for backend only
