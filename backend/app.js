@@ -24,6 +24,11 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(fileUpload())
 
+// Health check endpoint (always returns 200 for Render)
+app.get("/health", (_, res) => {
+  res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
+});
+
 //Route
 app.use("/api/v1", product);
 app.use("/api/v1", user);
