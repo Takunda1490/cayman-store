@@ -34,4 +34,4 @@ services:
       - key: IMAGEKIT_ENDPOINT
         sync: false
       - key: FRONTEND_URL
-        value: https://mern-ecommerce-frontend.onrender.com
+        value: https://mern-ecommerce-j9ow.onrender.com
