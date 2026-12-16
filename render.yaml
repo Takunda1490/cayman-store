@@ -1,7 +1,7 @@
 services:
   # Backend API (Node/Express)
   - type: web
-    name: cayman-store
+    name: cayman-store-api
     runtime: node
     repo: https://github.com/Takunda1490/cayman-store
     plan: free
