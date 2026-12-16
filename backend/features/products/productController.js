@@ -5,6 +5,8 @@ import APIFunctionality from "../../shared/utils/apiFunctionality.js";
 import { imagekitInstance } from "../../server.js";
 import { uploadCompressedImage } from "../../shared/utils/imageUpload.js";
 
+/* The actual business logic/actions. */
+
 // Creating Products
 export const createProducts = handleAsyncError(async (req, res, next) => {
   let image = [];
@@ -46,8 +48,11 @@ export const createProducts = handleAsyncError(async (req, res, next) => {
 
 // get all products
 export const getAllProducts = handleAsyncError(async (req, res, next) => {
-  const resultPerPage = 4;
-  const apiFeatures = new APIFunctionality(Product.find(), req.query)
+  const resultPerPage = 8;
+  const apiFeatures = new APIFunctionality(
+    Product.find().lean().select("-reviews"),
+    req.query,
+  )
     .search()
     .filter();
 
@@ -140,6 +145,7 @@ export const updateProduct = handleAsyncError(async (req, res, next) => {
   });
 });
 
+// admin delete product
 export const deleteProduct = handleAsyncError(async (req, res, next) => {
   const product = await Product.findById(req.params.id);
   if (!product) {
@@ -281,7 +287,7 @@ export const deleteReview = handleAsyncError(async (req, res, next) => {
 
 // Admin - getting all products
 export const getAdminProducts = handleAsyncError(async (req, res, next) => {
-  const products = await Product.find();
+  const products = await Product.find().lean().select("-reviews");
 
   res.status(200).json({
     success: true,

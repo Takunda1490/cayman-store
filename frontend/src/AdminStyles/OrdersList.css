@@ -119,4 +119,51 @@
       font-size: 16px;
     }
   }
-  
+
+@media (max-width: 393px) {
+  .ordersList-container {
+    padding: 0.5rem;
+    margin-top: calc(4rem + 0.5rem);
+    min-height: auto;
+  }
+  .ordersList-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .ordersList-table th,
+  .ordersList-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .action-icon {
+    font-size: 14px;
+    padding: 3px;
+  }
+}
+
+@media (max-width: 375px) {
+  .ordersList-container {
+    padding: 0.4375rem;
+  }
+  .ordersList-title {
+    font-size: 1.125rem;
+  }
+  .ordersList-table th,
+  .ordersList-table td {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ordersList-container {
+    padding: 0.375rem;
+  }
+  .ordersList-title {
+    font-size: 1rem;
+  }
+  .ordersList-table th,
+  .ordersList-table td {
+    font-size: 10px;
+    padding: 4px;
+  }
+  }

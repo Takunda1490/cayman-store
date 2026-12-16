@@ -1,9 +1,9 @@
 services:
   # Backend API (Node/Express)
   - type: web
-    name: mern-ecommerce-api
+    name: cayman-store-api
     runtime: node
-    repo: https://github.com/Takunda1490/MERN_Ecommerce
+    repo: https://github.com/Takunda1490/cayman-store
     plan: free
     buildCommand: npm install -g pnpm && pnpm install && pnpm run build
     startCommand: pnpm start

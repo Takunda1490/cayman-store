@@ -1,5 +1,9 @@
 import mongoose from "mongoose";
 
+/* Defines MongoDB collection shape + validation + default values.
+   Mongoose query methods in controller use this model to query products table.
+   The model is the only interface to MongoDB */
+
 const productSchema = new mongoose.Schema({
   name: {
     type: String,

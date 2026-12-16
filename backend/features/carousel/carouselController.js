@@ -73,6 +73,14 @@ export const updateCarouselSlide = handleAsyncError(async (req, res, next) => {
   const fields = pickSlideFields(req.body);
 
   if (req.body.imageFile) {
+    // Replace: delete old image from ImageKit before uploading the new one.
+    if (slide.imagePublicId) {
+      try {
+        await imagekitInstance.files.delete(slide.imagePublicId);
+      } catch {
+        // ignore deletion errors; proceed with new upload
+      }
+    }
     const uploaded = await uploadSlideImage(req.body.imageFile);
     if (uploaded) {
       fields.imageUrl = uploaded.url;

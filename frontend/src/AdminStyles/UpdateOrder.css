@@ -172,3 +172,77 @@
     width: 100%;
   }
 }
+
+@media (max-width: 393px) {
+  .order-container {
+    padding: 0.5rem;
+    margin-top: calc(4rem + 0.5rem);
+  }
+  .order-title {
+    font-size: 1.25rem;
+  }
+  .order-details,
+  .order-items,
+  .order-status {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .order-table th,
+  .order-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .order-item-image {
+    width: 40px;
+    height: 40px;
+  }
+  .status-select {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .update-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .order-container {
+    padding: 0.4375rem;
+  }
+  .order-title {
+    font-size: 1.125rem;
+  }
+  .order-details,
+  .order-items,
+  .order-status {
+    padding: 0.625rem;
+  }
+  .order-table th,
+  .order-table td {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .order-container {
+    padding: 0.375rem;
+  }
+  .order-title {
+    font-size: 1rem;
+  }
+  .order-details,
+  .order-items,
+  .order-status {
+    padding: 0.5rem;
+  }
+  .order-table th,
+  .order-table td {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .status-select,
+  .update-button {
+    font-size: 0.8rem;
+  }
+}

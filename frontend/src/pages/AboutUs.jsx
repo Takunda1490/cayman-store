@@ -12,7 +12,7 @@ function AboutUs() {
       <section className="about-hero">
         <div className="about-hero-inner">
           <span className="about-badge">Our Story</span>
-          <h1>About ShopEasy</h1>
+          <h1>About Cayman Store</h1>
           <p>
             We're on a mission to make great products accessible to everyone —
             with honest prices, fast delivery, and a shopping experience you'll
@@ -26,7 +26,7 @@ function AboutUs() {
           <div className="about-card">
             <h3>Who We Are</h3>
             <p>
-              ShopEasy started as a small idea: make online shopping simple,
+              Cayman Store started as a small idea: make online shopping simple,
               trustworthy, and delightful. Today we serve thousands of happy
               customers with a curated catalog of quality products.
             </p>

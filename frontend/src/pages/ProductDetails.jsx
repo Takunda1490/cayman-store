@@ -186,6 +186,7 @@ function ProductDetails() {
                   src={img.url}
                   alt={`Thumbnail ${index+1}`}
                   className="thumbnail-image"
+                  loading="lazy"
                   onClick={()=>setSelectedImage(img.url)}
                 />
               ))}

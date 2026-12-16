@@ -14,6 +14,8 @@ import {
 import { roleBasedAccess, verifyUserAuth } from "../../shared/middleware/userAuth.js";
 const router = express.Router();
 
+/* maps http endpoint to controller action. Express receives http request, router sends it to controller action. */
+
 //Routes
 router.route("/products").get(getAllProducts);
 

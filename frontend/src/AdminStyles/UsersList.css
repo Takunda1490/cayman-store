@@ -112,4 +112,51 @@
       font-size: 16px;
     }
   }
-  
+
+@media (max-width: 393px) {
+  .usersList-container {
+    padding: 0.5rem;
+    margin-top: calc(4rem + 0.5rem);
+    min-height: auto;
+  }
+  .usersList-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .usersList-table th,
+  .usersList-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .action-icon {
+    font-size: 14px;
+    padding: 3px;
+  }
+}
+
+@media (max-width: 375px) {
+  .usersList-container {
+    padding: 0.4375rem;
+  }
+  .usersList-title {
+    font-size: 1.125rem;
+  }
+  .usersList-table th,
+  .usersList-table td {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .usersList-container {
+    padding: 0.375rem;
+  }
+  .usersList-title {
+    font-size: 1rem;
+  }
+  .usersList-table th,
+  .usersList-table td {
+    font-size: 10px;
+    padding: 4px;
+  }
+  }

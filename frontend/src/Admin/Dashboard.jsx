@@ -20,7 +20,7 @@ const totalProducts = products.length
 const totalOrders = orders.length;
 const outOfStock = products.filter(product=>product.stock===0).length
 const inStock = products.filter((product) => product.stock > 0).length;
-const totalReviews = products.reduce((acc,product)=>acc+(product.reviews.length||0),0)
+const totalReviews = products.reduce((acc,product)=>acc+(product.reviews?.length||0),0)
 
   return (
     <>

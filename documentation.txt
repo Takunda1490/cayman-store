@@ -1,0 +1,309 @@
+MERN Ecommerce - System Documentation
+=====================================
+
+1. OVERVIEW
+-----------
+Full-stack e-commerce application (MERN): MongoDB, Express, React, Node.js.
+Package manager: pnpm. Monorepo-ish layout: backend/ and frontend/ under one
+root, with a root package.json that scripts both.
+
+Root package.json scripts:
+  pnpm run dev     - start backend (nodemon) on PORT (default 3000 / 8000 in Render)
+  pnpm run start   - start backend (node)
+  pnpm run build   - build frontend (vite build)
+
+Frontend (frontend/package.json):
+  pnpm run dev     - vite dev server (proxy /api -> http://localhost:8000)
+  pnpm run build   - vite build (output frontend/dist)
+  pnpm run lint    - eslint
+
+Backend is served by Express; in production (NODE_ENV=PRODUCTION) the built
+frontend (frontend/dist) is served statically with SPA fallback (app.js:59-65).
+
+Deployment: render.yaml deploys the backend as a Node web service on Render
+(healthCheckPath: /health). Frontend build runs as part of `pnpm run build`.
+
+2. ARCHITECTURE & LAYERING
+--------------------------
+Backend (backend/):
+  server.js          - entry: loads env, connects MongoDB, boots ImageKit +
+                        PayNow instances, starts Express listener.
+  app.js             - builds Express app: CORS, json (50mb), cookie-parser,
+                        express-fileupload (10MB), /health route, mounts all
+                        /api/v1 routers, serves frontend in PRODUCTION,
+                        error-handling middleware last.
+  config/db.js       - Mongoose connection with tuned pool (maxPoolSize 10,
+                        serverSelectionTimeoutMS 5000, socketTimeoutMS 45000).
+  config/config.env  - runtime env (gitignored). config/.env.example is the template.
+  shared/middleware/ - handleAsyncError (wraps controllers, passes errors to next),
+                        error (central JSON error handler, sanitizes Mongoose/
+                        dup-key errors), userAuth (verifyUserAuth JWT cookie,
+                        roleBasedAccess).
+  shared/utils/      - apiFunctionality (search/filter/pagination query builder),
+                        imageUpload (sharp compression + ImageKit upload,
+                        getOptimisedImageUrl delivery helper, presets),
+                        jwtToken (sendToken: signs JWT, sets httpOnly cookie,
+                        strips password/reset fields), sendEmail (nodemailer),
+                        handleError (class with statusCode).
+  features/<domain>/ - each feature: model (Mongoose schema), controller
+                        (business logic), routes (Express router).
+    products, users, orders, payments, categories, carousel
+
+Frontend (frontend/src/):
+  main.jsx           - React 19 createRoot, Redux Provider, axios baseURL +
+                        withCredentials, ErrorBoundary, ToastContainer.
+  App.jsx            - React Router 7 routes; every page lazy() + Suspense
+                        (code-split chunks). ProtectedRoute wraps auth/admin routes.
+  app/store.js       - Redux Toolkit store combining: product, user, cart,
+                        order, admin, wishlist slices.
+  features/<domain>/ - Redux slices + createAsyncThunk API calls (axios).
+    admin, cart, order, products, user, wishlist
+  pages/             - route page components: Home, Products, ProductDetails,
+                        AboutUs, ContactUs, Wishlist.
+  Admin/             - admin pages: Dashboard, ProductsList, CreateProduct,
+                        UpdateProduct, UsersList, UpdateRole, OrdersList,
+                        UpdateOrder, ReviewsList, ProductReviews,
+                        CategoriesList, CarouselList.
+  components/        - shared UI: Navbar, Footer, Product, ImageSlider,
+                        Pagination, Loader, PageTitle, Rating, NoProducts,
+                        ErrorBoundary, ProtectedRoute, ScrollToTop.
+  Cart/ Orders/ User/ - feature page components (checkout steps, orders, profile).
+  utils/imageCompression.js - client-side image compression (canvas/WebP) used
+                        by create/update product & avatar flows.
+  pageStyles/, componentStyles/, AdminStyles/, CartStyles/, OrderStyles/,
+                        UserStyles/ - CSS modules-ish plain CSS.
+
+3. TECH STACK & KEY DEPENDENCIES
+--------------------------------
+Backend: Express 5, Mongoose 9 (MongoDB ODM), JWT (jsonwebtoken), bcryptjs,
+         ImageKit (@imagekit/nodejs) + sharp (image upload/compression),
+         nodemailer (email), cloudinary (installed), paynow (payment gateway),
+         cors, cookie-parser, express-fileupload, express-rate-limit, validator,
+         winston (logging), dotenv.
+Frontend: React 19, Vite 8, React Router 7, Redux Toolkit + React Redux,
+          axios, @mui/* icons, react-hot-toast / react-toastify, tailwindcss,
+          @tanstack/react-table, country-state-city, react-oauth (Google).
+Testing: Playwright (@playwright/test) e2e under frontend/e2e.
+
+4. DATA MODELS (Mongoose schemas)
+---------------------------------
+User (backend/features/users/userModel.js): name, email (unique), password
+  (hashed via pre-save bcrypt, select:false), avatar {public_id,url}, role
+  (default "user"), wishlist [ObjectId ref Product], resetPasswordToken,
+  resetPasswordExpire. Methods: getJWTToken, verifyPassword,
+  generatePasswordResetToken. {timestamps:true}.
+
+Product (backend/features/products/productModel.js): name, description, price,
+  ratings, image [{public_id,url}], category [String], stock, numOfReviews,
+  reviews [{user ref User, name, rating, comment}], user ref User, createdAt.
+
+Order (backend/features/orders/orderModel.js): shippingInfo, orderItems
+  [{name,price,quantity,image,product ref Product}], orderStatus (default
+  "Processing"), user ref User, paymentInfo {id,paynowReference,status},
+  paidAt, itemPrice, taxPrice, shippingPrice, totalPrice, deliveredAt,
+  createdAt.
+
+Category (backend/features/categories/categoryModel.js): name (unique).
+
+CarouselSlide (backend/features/carousel/carouselModel.js): title, subtitle,
+  imageUrl, imagePublicId, link, buttonText, sortOrder, isActive.
+
+5. API SPECIFICATION (all under /api/v1)
+----------------------------------------
+Products:
+  GET  /products                              - public list (search ?keyword,
+                                                filter ?category, ?page; 8/page)
+  GET  /product/:id                           - public single product
+  GET  /admin/products                        - admin, all products
+  POST /admin/product/create                  - admin, create (images uploaded)
+  PUT  /admin/product/:id                     - admin, update
+  DELETE /admin/product/:id                   - admin, delete (blocked if in an order)
+  PUT  /review                                - auth, create/update product review
+  GET  /admin/reviews?productId=              - admin, get reviews
+  DELETE /admin/reviews?productId=&id=        - admin, delete review
+
+Users:
+  POST /register                              - public, register (+avatar upload)
+  POST /login                                 - public, login (sets httpOnly JWT cookie)
+  POST /logout                                - clears cookie
+  POST /password/forgot                       - public, email reset link (30 min)
+  POST /reset/:token                          - public, reset password
+  GET  /profile                               - auth, current user
+  PUT  /password/update                       - auth, change password
+  PUT  /profile/update                        - auth, update profile (+avatar)
+  GET  /wishlist                              - auth, list wishlist (populated)
+  POST  /wishlist/:id                         - auth, toggle wishlist item
+  GET  /admin/users                           - admin, list users
+  GET/PUT/DELETE /admin/user/:id              - admin, user CRUD + role change
+
+Orders:
+  POST  /new/order                            - auth, create order (stock decremented)
+  GET  /order/:id                             - auth, single order
+  GET  /orders/user                           - auth, my orders
+  GET  /admin/orders                          - admin, all orders (+totalAmount)
+  PUT/DELETE /admin/order/:id                 - admin, update status / delete (delivered only)
+
+Payments:
+  POST /payment/process                       - auth, initiate PayNow payment
+  GET  /getKey                                - auth, return PayNow integration ID
+  POST /payment/result                        - PayNow server-to-server callback
+
+Categories:
+  GET  /categories                            - public list
+  POST /categories                            - admin create
+  DELETE /categories/:id                      - admin delete
+
+Carousel:
+  GET  /carousel                              - public active slides
+  GET/POST /admin/carousel                    - admin slides
+  PUT/DELETE /admin/carousel/:id              - admin update/delete
+
+Health:
+  GET /health                                 - always 200 (Render health check)
+
+Error shape: { success: false, message: string } with appropriate HTTP status.
+
+6. AUTHENTICATION & SESSION
+---------------------------
+Stateless JWT auth via httpOnly cookie named "token".
+- login/register/sendToken issue JWT signed with JWT_SECRET_KEY, expires JWT_EXPIRE.
+- Cookie options: httpOnly, secure (PRODUCTION), sameSite none/lax, EXPIRE_COOKIE days.
+- verifyUserAuth middleware reads req.cookies.token, verifies, loads User into req.user.
+- Frontend: axios.defaults.withCredentials = true (main.jsx:9) so cookies cross
+  origin; baseURL from VITE_API_BASE_URL (empty in dev => Vite proxy /api -> :8000).
+- Redux user slice persists user + isAuthenticated to localStorage.
+- ProtectedRoute: redirects unauthenticated to /login; adminOnly requires role==="admin".
+
+7. IMAGE / MEDIA HANDLING
+-------------------------
+Uploads arrive as base64 data URLs (express-fileupload / multipart body).
+Backend imageUpload.js:
+  - sharp compresses/resizes (IMAGE_COMPRESSION_PRESETS: product 1600w q85,
+    avatar 800x800 q85 crop, carousel 1920w q85) to WebP/JPEG.
+  - uploads compressed data URL to ImageKit; stores public_id + url.
+  - getOptimisedImageUrl(url,{quality,width,format}) appends ImageKit delivery
+    transforms (q:, f:, w:) for on-the-fly optimisation without re-upload.
+Frontend utils/imageCompression.js: client-side canvas compression (maxDimension,
+quality, WebP) before upload; small files skipped.
+Admin CreateProduct/UpdateProduct and user Register/UpdateProfile use this.
+
+NOTE / optimisation opportunity: product card images are delivered at full
+upload resolution (up to 1600px wide) but rendered as small thumbnails. Append
+ImageKit delivery transforms via getOptimisedImageUrl-equivalent on the frontend
+(e.g. tr=w:400,q:75) for /products and Home cards to cut transfer ~4x.
+
+8. PAYMENT FLOW (PayNow)
+-------------------------
+Frontend cart/checkout: Cart -> Shipping -> OrderConfirm -> Payment ->
+PaymentSuccess.
+- /payment/process creates a PayNow payment (reference ORDER_<ts>_<uid>),
+  returns {reference, redirectUrl, pollUrl}; frontend redirects user to redirectUrl.
+- PayNow posts result to /payment/result (paymentVerification), which parses the
+  status update and returns success/failure.
+- Order is created via /new/order BEFORE payment (paidAt set); stock is decremented
+  at order creation. VITE_DEMO_MODE can simulate payment.
+
+9. E2E FLOWS
+------------
+A) Browse & search products
+   User lands on / (Home). Home calls GET /api/v1/products (page 1, no keyword),
+   shows up to 8 featured products + ImageSlider carousel (GET /api/v1/carousel,
+   fallback to local banner images). User types search -> /products?keyword=...
+   Products page: GET /api/v1/products?keyword=&page=&category=, fetches category
+   list (GET /api/v1/categories), renders Product cards, paginates.
+   Click card -> /product/:id -> ProductDetails: GET /api/v1/product/:id.
+
+B) Product detail, review, add to cart
+   ProductDetails shows main image + thumbnails (lazy-loaded), price, rating,
+   stock, quantity, "Add To Cart" -> cartSlice addItemsToCart thunk:
+     GET /api/v1/product/:id (fetch product) then stores normalized item to
+     Redux cart + localStorage cartItems.
+   User can submit review -> PUT /api/v1/review (auth); review saved on Product
+   doc (ratings/numOfReviews recomputed).
+   Wishlist toggle -> POST /api/v1/wishlist/:id (auth) or localStorage (guest).
+
+C) Registration / login / profile
+   Register: POST /api/v1/register (avatar optional upload) -> JWT cookie.
+   Login: POST /api/v1/login -> JWT cookie. loadUser (GET /api/v1/profile) on
+   app mount when isAuthenticated; fetchWishlist (GET /api/v1/wishlist).
+   Profile/UpdatePassword/ForgotPassword/ResetPassword via respective endpoints.
+
+D) Checkout
+   Cart page (localStorage + Redux cart) -> Shipping saves shippingInfo ->
+   OrderConfirm -> POST /api/v1/new/order (auth; validates stock, decrements)
+   -> Payment (/payment/process) -> redirect to PayNow -> PayNow callback
+   (/payment/result) -> PaymentSuccess. Order status default "Processing".
+
+E) Admin flows
+   Admin login (role=admin) -> /admin/dashboard.
+   ProductsList: GET /api/v1/admin/products (list, lean, reviews excluded).
+   CreateProduct / UpdateProduct (image upload), DeleteProduct (blocked if in an order).
+   UsersList / UpdateRole / DeleteUser. OrdersList / UpdateOrder status /
+   DeleteOrder (delivered only). ReviewsList / ProductReviews (delete review).
+   CategoriesList, CarouselList (CRUD slides, image upload).
+
+10. PERFORMANCE OPTIMISATIONS APPLIED (this session)
+----------------------------------------------------
+Backend:
+  - productController.getAllProducts: Product.find().lean().select("-reviews")
+    — list endpoint no longer hydrates heavy Mongoose documents and excludes the
+    reviews subdocument array (not needed on list pages). Smaller payload, less GC.
+  - productController.getAdminProducts: Product.find().lean().select("-reviews").
+  - config/db.js: Mongoose connect options maxPoolSize:10,
+    serverSelectionTimeoutMS:5000, socketTimeoutMS:45000, family:4 — bounded
+    connection pool, faster failover, IPv4 preference.
+
+Frontend:
+  - components/Product.jsx: wrapped in React.memo — list/page re-renders no
+    longer re-render unchanged product cards when their prop reference is stable.
+  - pages/ProductDetails.jsx: thumbnail images now loading="lazy" (main image
+    stays eager for LCP).
+
+Already present in codebase (not changed this session):
+  - Route-level lazy() + Suspense in App.jsx (code-split chunks per route).
+  - loading="lazy" on product-card images (Product.jsx), admin list images
+    (ProductsList.jsx), carousel images (ImageSlider.jsx).
+  - Image compression pipeline (sharp + ImageKit presets) at upload time.
+  - Client-side image compression (utils/imageCompression.js) before upload.
+  - Pagination on /api/v1/products (8 per page).
+  - axios baseURL/proxy, withCredentials.
+
+11. RECOMMENDED FOLLOW-UP OPTIMISATIONS (not implemented to keep changes minimal)
+---------------------------------------------------------------------------------
+  - Frontend: serve right-sized images via ImageKit delivery transforms
+    (getOptimisedImageUrl pattern) on /products cards and Home featured images
+    (e.g. w:400,q:75) instead of 1600px uploads.
+  - Backend: add pagination to GET /api/v1/admin/products + matching admin UI
+    (currently returns all products unpaginated).
+  - Backend: DB indexes — name (text index for $regex search), category field,
+    order.user, product.user, wishlist items.
+  - Backend: cart stock validation race — wrap order creation + stock decrement
+    in a MongoDB transaction/session for atomicity under concurrent orders.
+  - Frontend: extract memoised WishlistToggle button so wishlist toggles don't
+    re-render every Product card (wishlistLoading/wishlistItems are global
+    subscriptions).
+  - Frontend: cache /api/v1/categories (fetch on mount per Products mount).
+  - vite.config.js build.minify: false is set intentionally because the
+    bundled lightningcss can't parse modern color syntax; re-enable minification
+    after resolving CSS syntax for smaller production bundles.
+
+12. ENVIRONMENT VARIABLES
+-------------------------
+Required (backend config/config.env; frontend frontend/.env):
+  PORT, DB_URI, JWT_SECRET_KEY, JWT_EXPIRE, NODE_ENV, EXPIRE_COOKIE,
+  FRONTEND_URL, SMTP_SERVICE, SMTP_MAIL, SMTP_PASSWORD,
+  IMAGEKIT_PRIVATE_KEY, IMAGEKIT_PUBLIC_KEY, IMAGEKIT_ENDPOINT,
+  PAYNOW_INTEGRATION_ID, PAYNOW_INTEGRATION_KEY, PAYNOW_RESULT_URL,
+  PAYNOW_RETURN_URL, PAYNOW_EMAIL
+  Frontend: VITE_API_BASE_URL, VITE_DEMO_MODE
+
+13. TESTING
+-----------
+E2E: Playwright under frontend/e2e, config frontend/playwright.config.js,
+     results frontend/test-results.
+No backend unit test suite present; backend/tests.http contains sample requests.
+
+14. GIT / RELEASE
+-----------------
+Commit history uses conventional short messages. Do not commit secrets
+(config.env, .env) — both are gitignored.

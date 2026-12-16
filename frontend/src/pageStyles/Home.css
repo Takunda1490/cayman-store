@@ -203,6 +203,60 @@
   }
 }
 
+/* ===== Extra-small phones (iPhone SE 375px, Samsung A55 360px, iPhone 16 393px) ===== */
+@media (max-width: 393px) {
+  .home-container {
+    padding: 1.5rem 0.75rem 2.5rem;
+  }
+  .home-heading {
+    font-size: clamp(1.75rem, 5vw, 2rem);
+  }
+  .promo-card {
+    padding: 1.5rem 1rem;
+  }
+  .promo-title {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+  }
+  .promo-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .home-container {
+    padding: 1.375rem 0.625rem 2.25rem;
+  }
+  .home-heading {
+    font-size: clamp(1.6rem, 5vw, 1.875rem);
+  }
+  .promo-card {
+    padding: 1.375rem 0.9375rem;
+  }
+  .promo-title {
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+  }
+  .promo-text {
+    font-size: 0.875rem;
+  }
+  .promo-btn {
+    padding: 0.6875rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-container {
+    padding: 1.25rem 0.5rem 2rem;
+  }
+  .promo-card {
+    padding: 1.25rem 0.875rem;
+  }
+  .promo-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
 /* Modern search bar */
 .home-search {
   display: flex;

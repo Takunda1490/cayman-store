@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { Delete, Edit } from "@mui/icons-material";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { compressImageFile, IMAGE_PRESETS } from "../utils/imageCompression";
 
 const emptyForm = {
   title: "",
@@ -51,12 +52,11 @@ function CarouselList() {
     }));
   };
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => setImageFile(reader.result);
-    reader.readAsDataURL(file);
+    const compressed = await compressImageFile(file, IMAGE_PRESETS.carousel);
+    setImageFile(compressed);
   };
 
   const resetForm = () => {

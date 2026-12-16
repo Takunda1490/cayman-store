@@ -130,6 +130,48 @@
   }
 }
 
+@media (max-width: 393px) {
+  .create-product-container {
+    padding: 10px;
+    margin: 80px auto 0;
+  }
+  .form-title {
+    font-size: 1.25rem;
+  }
+  .form-input,
+  .form-select,
+  .form-input-file {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .image-preview {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 375px) {
+  .create-product-container {
+    padding: 0.625rem;
+  }
+  .form-title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .create-product-container {
+    padding: 0.5rem;
+  }
+  .form-title {
+    font-size: 1rem;
+  }
+  .submit-btn {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+}
+
 .category-checkboxes {
   display: flex;
   flex-wrap: wrap;

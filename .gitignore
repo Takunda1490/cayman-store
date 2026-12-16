@@ -18,6 +18,9 @@ frontend/dist-ssr
 # Debug scripts
 backend/scripts/_diag*.mjs
 
+#migrations
+dump
+
 # Logs
 logs
 *.log

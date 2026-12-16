@@ -11,6 +11,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import "../pageStyles/Search.css";
+import logo from "../../logo.jpg";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../features/user/userSlice";
 
@@ -148,9 +149,10 @@ function Navbar() {
             to="/"
             onClick={closeMenu}
             className="logo-link"
-            aria-label="ShopEasy home"
+            aria-label="Cayman Store home"
           >
-            ShopEasy
+            <img src={logo} alt="Cayman Store logo" className="logo-img" />
+            <span className="logo-text">Cayman Store</span>
           </Link>
         </div>
 

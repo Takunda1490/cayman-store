@@ -39,7 +39,7 @@ function Footer() {
           <div className="footer-grid">
             {/* Brand */}
             <div className="footer-section brand">
-              <div className="footer-logo">ShopEasy</div>
+              <div className="footer-logo">Cayman Store</div>
               <p className="footer-tagline">
                 Premium products delivered to your doorstep with quality,{" "}
                 convenience and reliability.
@@ -135,7 +135,7 @@ function Footer() {
         <div className="container">
           <div className="footer-bottom-content">
             <p className="footer-copyright">
-              &copy; {year} ShopEasy. All Rights Reserved.
+              &copy; {year} Cayman Store. All Rights Reserved.
             </p>
             <div className="footer-legal">
               <a href="/about-us">About</a>

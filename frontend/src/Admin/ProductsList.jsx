@@ -95,6 +95,7 @@ function ProductsList() {
                           src={product.img?.[0]?.url || product.image?.[0]?.url}
                           alt={product.name}
                           className="admin-product-image"
+  loading="lazy"
                         />
                       </td>
                       <td>{product.name}</td>

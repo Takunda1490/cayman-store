@@ -1,4 +1,6 @@
-﻿class APIFunctionality {
+﻿/* Builds a mongoose query from URL query params with text search on name, filter by keyword, category etc and page/limit. */
+
+class APIFunctionality {
   constructor(query, queryStr) {
     this.query = query;
     this.queryStr = queryStr;

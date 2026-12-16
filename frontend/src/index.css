@@ -136,6 +136,25 @@ ol {
   padding: 0 1.5rem;
 }
 
+/* ===== Extra-small phones (iPhone SE 375px, Samsung A55 360px, iPhone 16 393px) ===== */
+@media (max-width: 393px) {
+  .container {
+    padding: 0 1rem; /* 16px each side = 32px total, leaves more content width */
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0 0.875rem; /* 14px each side */
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 0.75rem; /* 12px each side = 24px total */
+  }
+}
+
 /* Utility: visually hidden for accessibility */
 .sr-only {
   position: absolute;

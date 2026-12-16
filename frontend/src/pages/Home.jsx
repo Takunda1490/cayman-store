@@ -42,7 +42,7 @@ function Home() {
 
   return (
     <>
-      <PageTitle title="Home - Ecommerce Website" />
+      <PageTitle title="Home - Cayman Store" />
       <Navbar />
       <ImageSlider />
 

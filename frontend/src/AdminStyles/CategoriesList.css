@@ -63,3 +63,33 @@
     width: 100%;
   }
 }
+
+@media (max-width: 393px) {
+  .categories-container {
+    padding: 0.75rem;
+    margin: calc(4rem + 0.5rem) 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .categories-container {
+    padding: 0.625rem;
+  }
+  .category-form input {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .categories-container {
+    padding: 0.5rem;
+  }
+  .category-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .delete-cat-btn {
+    align-self: flex-end;
+  }
+}
