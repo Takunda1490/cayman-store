@@ -34,4 +34,4 @@ services:
       - key: IMAGEKIT_ENDPOINT
         sync: false
       - key: FRONTEND_URL
-        value: https://cayman-store.onrender.com
+        value: https://caymanstore.onrender.com
