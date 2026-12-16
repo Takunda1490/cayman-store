@@ -1,11 +1,11 @@
 services:
   # Backend API (Node/Express)
   - type: web
-    name: cayman-store-api
+    name: caymanstore
     runtime: node
     repo: https://github.com/Takunda1490/cayman-store
     plan: free
-    buildCommand: npm install -g pnpm && pnpm install && pnpm run build
+    buildCommand: npm install -g pnpm && pnpm install && cd frontend && pnpm install && pnpm run build
     startCommand: pnpm start
     healthCheckPath: /health
     envVars:
