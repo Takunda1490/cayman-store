@@ -1,7 +1,7 @@
 services:
   # Backend API (Node/Express)
   - type: web
-    name: cayman-store-api
+    name: cayman-store
     runtime: node
     repo: https://github.com/Takunda1490/cayman-store
     plan: free
@@ -34,4 +34,4 @@ services:
       - key: IMAGEKIT_ENDPOINT
         sync: false
       - key: FRONTEND_URL
-        value: https://mern-ecommerce-j9ow.onrender.com
+        value: https://cayman-store.onrender.com
