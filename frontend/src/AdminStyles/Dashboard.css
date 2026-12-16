@@ -201,7 +201,7 @@
 @media (max-width: 768px) {
   .dashboard-container {
     flex-direction: column;
-    margin-top: calc(4rem + 0.5rem);
+    margin-top: 0;
   }
   .sidebar {
     width: 100%;
