@@ -48,7 +48,7 @@ export const createProducts = handleAsyncError(async (req, res, next) => {
 
 // get all products
 export const getAllProducts = handleAsyncError(async (req, res, next) => {
-  const resultPerPage = 8;
+  const resultPerPage = 9;
   const apiFeatures = new APIFunctionality(
     Product.find().lean().select("-reviews"),
     req.query,

@@ -74,7 +74,7 @@ const paymentStatusClass = `pay-tag ${paymentStatus === "Paid" ? "paid" : "not-p
                     </td>
                     <td className="table-cell">{item.name}</td>
                     <td className="table-cell">{item.quantity}</td>
-                    <td className="table-cell">${item.price}</td>
+                    <td className="table-cell">${item.price.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -129,19 +129,19 @@ const paymentStatusClass = `pay-tag ${paymentStatus === "Paid" ? "paid" : "not-p
                 )}
                 <tr className="table-row">
                   <th className="table-cell">Items Price</th>
-                  <td className="table-cell">${itemPrice}</td>
+                  <td className="table-cell">${itemPrice.toFixed(2)}</td>
                 </tr>
                 <tr className="table-row">
                   <th className="table-cell">Tax Price</th>
-                  <td className="table-cell">${taxPrice}</td>
+                  <td className="table-cell">${taxPrice.toFixed(2)}</td>
                 </tr>
                 <tr className="table-row">
                   <th className="table-cell">Shipping Charges</th>
-                  <td className="table-cell">${shippingPrice}</td>
+                  <td className="table-cell">${shippingPrice.toFixed(2)}</td>
                 </tr>
                 <tr className="table-row">
                   <th className="table-cell">Total Price</th>
-                  <td className="table-cell">${totalPrice}</td>
+                  <td className="table-cell">${totalPrice.toFixed(2)}</td>
                 </tr>
               </tbody>
             </table>

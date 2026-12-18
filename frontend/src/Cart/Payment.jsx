@@ -66,7 +66,7 @@ function Payment() {
           className="payment-btn"
           onClick={() => completePayment(orderItem.total)}
         >
-          Pay (${orderItem.total})
+          Pay (${orderItem.total.toFixed(2)})
         </button>
       </div>
 

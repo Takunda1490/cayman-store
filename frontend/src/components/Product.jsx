@@ -71,7 +71,7 @@ function Product({ product }) {
             <LocalOfferIcon className="product-tag-icon" />
           </div>
           <p className="home-price">
-            ${product.price}
+            ${product.price.toFixed(2)}
             {discount && (
               <span className="original-price">${(product.price / (1 - discount / 100)).toFixed(2)}</span>
             )}

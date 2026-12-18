@@ -106,7 +106,7 @@ const totalReviews = products.reduce((acc,product)=>acc+(product.reviews?.length
             <div className="stat-box">
               <AttachMoney className="icon" />
               <h3>Total Revenue</h3>
-              <p>${totalAmount}</p>
+              <p>${totalAmount.toFixed(2)}</p>
             </div>
 
             <div className="stat-box">

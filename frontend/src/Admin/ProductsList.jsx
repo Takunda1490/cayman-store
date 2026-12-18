@@ -99,7 +99,7 @@ function ProductsList() {
                         />
                       </td>
                       <td>{product.name}</td>
-                      <td>${product.price}</td>
+                       <td>${product.price.toFixed(2)}</td>
                       <td>{product.rating}</td>
                       <td>
                         {Array.isArray(product.category)

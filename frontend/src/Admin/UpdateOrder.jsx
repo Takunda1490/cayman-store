@@ -105,7 +105,7 @@ function UpdateOrder() {
               </p>
               <p>
                 <strong>Total Price: $</strong>
-                {totalPrice}
+                {totalPrice.toFixed(2)}
               </p>
             </div>
 
@@ -132,7 +132,7 @@ function UpdateOrder() {
                       </td>
                       <td>{item.name}</td>
                       <td>{item.quantity}</td>
-                      <td>${item.price}</td>
+                       <td>${item.price.toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>

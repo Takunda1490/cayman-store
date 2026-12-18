@@ -49,7 +49,7 @@ function MyOrders() {
                   <td>{order._id}</td>
                   <td>{order.orderItems.length}</td>
                   <td>{order.orderStatus}</td>
-                  <td>{order.totalPrice}</td>
+                   <td>{order.totalPrice.toFixed(2)}</td>
                   <td>
                     <Link to={`/order/${order._id}`} className="order-link">
                       <LaunchOutlined />

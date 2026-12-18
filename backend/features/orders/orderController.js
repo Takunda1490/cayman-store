@@ -47,10 +47,12 @@ export const createNewOrder = handleAsyncError(async (req, res, next) => {
     shippingInfo,
     orderItems,
     paymentInfo,
-    itemPrice,
-    taxPrice,
-    shippingPrice,
-    totalPrice,
+    // Round currency values server-side to avoid floating-point noise
+    // (e.g. 785.8999999999) being persisted verbatim in MongoDB.
+    itemPrice: Math.round((itemPrice || 0) * 100) / 100,
+    taxPrice: Math.round((taxPrice || 0) * 100) / 100,
+    shippingPrice: Math.round((shippingPrice || 0) * 100) / 100,
+    totalPrice: Math.round((totalPrice || 0) * 100) / 100,
     paidAt: Date.now(),
     user: req.user._id,
   });

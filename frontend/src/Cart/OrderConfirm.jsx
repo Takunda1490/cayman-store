@@ -81,9 +81,9 @@ function OrderConfirm() {
                     />
                   </td>
                   <td>{item.name}</td>
-                  <td>${item.price}</td>
+                  <td>${item.price.toFixed(2)}</td>
                   <td>{item.quantity}</td>
-                  <td>{item.quantity * item.price}</td>
+                  <td>{(item.quantity * item.price).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -101,10 +101,10 @@ function OrderConfirm() {
             </thead>
             <tbody>
               <tr>
-                <td>${subtotal}</td>
-                <td>${shippingCharges}</td>
-                <td>${tax}</td>
-                <td>${total}</td>
+                 <td>${subtotal.toFixed(2)}</td>
+                 <td>${shippingCharges.toFixed(2)}</td>
+                 <td>${tax.toFixed(2)}</td>
+                 <td>${total.toFixed(2)}</td>
               </tr>
             </tbody>
           </table>
